@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="운세 실적">
+<meta name="theme-color" content="#0b0d12">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<link rel="icon" type="image/png" href="./apple-touch-icon.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<title>오늘의 운세 통합 실적</title>
+<style>
+:root{--bg:#0b0d12;--card:#141824;--ink:#eceae4;--muted:#8b93a7;--line:#232a3c;--accent:#d9a84e;--good:#3ecf8e;--bad:#ff6b6b;--chip:#232b3f;--track:#1c2233}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:var(--bg);color:var(--ink);-webkit-tap-highlight-color:transparent}
+.wrap{max-width:1080px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 14px calc(40px + env(safe-area-inset-bottom))}
+h1{font-size:clamp(20px,6vw,26px);margin:0 0 4px;letter-spacing:-.02em}
+h2{font-size:16px;margin:0 0 12px}
+.sub{color:var(--muted);font-size:12.5px;margin-bottom:18px;line-height:1.6;word-break:break-word}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.kpi .label{font-size:12px;color:var(--muted);margin-bottom:6px}
+.kpi .value{font-size:20px;font-weight:700;line-height:1.25;letter-spacing:-.01em}
+.kpi .hint{font-size:11.5px;color:var(--muted);margin-top:4px}
+.pos{color:var(--good)}.neg{color:var(--bad)}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:12.5px;white-space:nowrap}
+th,td{padding:8px 9px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--muted);font-weight:600}
+tr:last-child td{border-bottom:none}
+.badge{display:inline-block;background:var(--chip);color:var(--accent);border-radius:999px;padding:1px 8px;font-size:11px;font-weight:700}
+.bar-row{display:flex;align-items:center;gap:8px;font-size:12px;margin:5px 0}
+.bar-row .d{width:44px;color:var(--muted);flex:none}
+.bar-track{flex:1;min-width:0;height:14px;position:relative;background:var(--track);border-radius:4px}
+.bar{position:absolute;top:0;height:14px;border-radius:4px}
+.bar-row .v{width:84px;text-align:right;flex:none}
+.loader{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12.5px}
+.loader label{background:var(--chip);color:var(--ink);border-radius:8px;padding:8px 12px;cursor:pointer;font-weight:600}
+.loader input{display:none}
+.note{color:var(--muted);font-size:12px;line-height:1.7;margin:10px 0 0}
+a{color:var(--accent)}
+@media (max-width:420px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpi .value{font-size:18px}
+  section{padding:12px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>오늘의 운세 통합 실적</h1>
+<div class="sub" id="meta">데이터 불러오는 중…</div>
+<div class="grid" id="kpis"></div>
+<section><h2>당근 일별 손익</h2><div id="chart"></div></section>
+<section><h2>당근 일별 실적</h2><div id="daangnDaily"></div></section>
+<section><h2>당근 켜진 광고 소재</h2><div id="activeAds"></div></section>
+<section><h2>인스타그램 · 스레드 일별 실적</h2><div id="snsDaily"></div></section>
+<section><h2>게시물별 성과</h2><div id="posts"></div></section>
+<section><h2>데이터 파일 교체</h2>
+<div class="loader">
+<label>daangn-daily-stats.json 선택<input type="file" id="fileDaangn" accept=".json,application/json"></label>
+<label>sns-daily-stats.json 선택<input type="file" id="fileSns" accept=".json,application/json"></label>
+</div>
+<p class="note">이 페이지는 같은 주소의 daangn-daily-stats.json(당근)과 sns-daily-stats.json(SNS)을 열 때마다 새로 읽습니다. 매일 밤 23:00 자동 갱신됩니다. 자동 읽기에 실패하면 배포 시점의 내장 스냅샷을 보여줍니다. "–"는 미측정(null) 수치입니다.</p>
+</section>
+</div>
+<script>
+const FALLBACK_DAANGN = {"account": "오늘의 운세", "activeAds": [{"clicks": 1, "ctr": 4.77, "impressions": 21, "isNew": true, "name": "신규 심플 신년운세", "reactions": 0, "spend": 123, "status": "on"}, {"clicks": 3, "ctr": 3.16, "impressions": 95, "isNew": true, "name": "신규 흰색 심플 종합 사주", "reactions": 0, "spend": 551, "status": "on"}, {"clicks": 3, "ctr": 2.35, "impressions": 128, "isNew": true, "name": "신규 일러스트 종합 사주", "reactions": 1, "spend": 594, "status": "on"}, {"clicks": 1, "ctr": 2.23, "impressions": 45, "isNew": true, "name": "신규 일러스트 신년운세", "reactions": 0, "spend": 193, "status": "on"}, {"clicks": 28, "ctr": 2.03, "impressions": 1385, "isNew": false, "name": "기존 흰색 심플 종합 사주 5,900원", "reactions": 1, "spend": 5442, "status": "on"}], "channel": "daangn", "daily": [{"adSpend": 10077, "clicks": 44, "date": "2026-12-17", "impressions": 1213, "memo": "첫 영업일 · 1건 (4,900원)", "orders": 1, "profit": -5177, "reactions": 4, "revenue": 4900}, {"adSpend": 10184, "clicks": null, "date": "2026-12-18", "impressions": 1409, "memo": "2건 (각 2,900원)", "orders": 2, "profit": -4384, "reactions": null, "revenue": 5800}, {"adSpend": 9733, "clicks": 42, "date": "2026-12-19", "impressions": 1949, "memo": "1건 (5,900원) · 가격 인상 첫날", "orders": 1, "profit": -3833, "reactions": null, "revenue": 5900}, {"adSpend": 8753, "clicks": 38, "date": "2026-12-20", "impressions": 2409, "memo": "궁합 1건 (6,900원)", "orders": 1, "profit": -1853, "reactions": 4, "revenue": 6900}, {"adSpend": 10106, "clicks": 41, "date": "2026-12-21", "impressions": 1742, "memo": "무문의 · 무매출", "orders": 0, "profit": -10106, "reactions": 0, "revenue": 0}, {"adSpend": 9970, "clicks": 40, "date": "2026-12-22", "impressions": 2459, "memo": "재구매 1건 (3,900원)", "orders": 1, "profit": -6070, "reactions": 1, "revenue": 3900}, {"adSpend": 9563, "clicks": 34, "date": "2026-12-23", "impressions": 2333, "memo": "무매출", "orders": 0, "profit": -9563, "reactions": 1, "revenue": 0}, {"adSpend": 9748, "clicks": 36, "date": "2026-12-24", "impressions": 5822, "memo": "첫 일일 흑자 (+52원)", "orders": 2, "profit": 52, "reactions": 5, "revenue": 9800}, {"adSpend": 9903, "clicks": 54, "date": "2026-12-25", "impressions": 1872, "memo": "1건 (5,900원)", "orders": 1, "profit": -4003, "reactions": 3, "revenue": 5900}, {"adSpend": 10188, "clicks": 45, "date": "2026-12-26", "impressions": 3331, "memo": "1건 (5,900원)", "orders": 1, "profit": -4288, "reactions": 3, "revenue": 5900}, {"adSpend": 10077, "clicks": 50, "date": "2026-12-27", "impressions": 2368, "memo": "문의만 있음 (미결제)", "orders": 0, "profit": -10077, "reactions": 1, "revenue": 0}, {"adSpend": 10109, "clicks": 49, "date": "2026-12-28", "impressions": 3643, "memo": "2건 (6,900원 + 5,900원)", "orders": 2, "profit": 2691, "reactions": 3, "revenue": 12800}, {"adSpend": 10071, "clicks": 52, "date": "2026-12-29", "impressions": 3869, "memo": "3건 (5,900원 + 9,800원)", "orders": 3, "profit": 5629, "reactions": 3, "revenue": 15700}, {"adSpend": 8308, "clicks": 42, "date": "2026-12-30", "impressions": 1917, "inProgress": true, "memo": "19:28 진행중 · 2건 (각 5,900원)", "orders": 2, "profit": 3492, "reactions": 2, "revenue": 11800}], "schemaVersion": 1, "summary": {"adCashBalance": 34310, "dailyBudget": 10000, "days": 14, "note": "12/30은 19:28 진행중 기준. null은 미측정 수치입니다.", "rating": 4.9, "regulars": 24, "reviews": 7, "totalOrders": 17, "totalProfit": -47490, "totalRevenue": 89300, "totalSpend": 136790}, "timezone": "Asia/Seoul", "updatedAt": "2026-12-30T19:28:00+09:00"};
+const FALLBACK_SNS = {"account": "@5eul_unse", "daily": [{"date": "2026-12-29", "instagram": {"comments": 0, "followers": 3, "likes": 1, "linkClicks": 0, "postCount": 1, "profileVisits": 1, "saves": null, "shares": 0, "views": 137}, "threads": {"comments": 0, "followers": 12, "likes": 0, "linkClicks": null, "postCount": 2, "profileVisits": null, "saves": null, "shares": null, "views": 13}}], "note": "null은 미측정 수치입니다. 추정값으로 채우지 않았습니다.", "posts": [{"comments": null, "likes": null, "platform": "instagram", "postedDate": "2026-12-27", "saves": null, "shares": null, "title": "2027년 양띠 신년운세 릴스", "url": null, "views": null}, {"comments": null, "likes": null, "platform": "instagram", "postedDate": "2026-12-28", "saves": null, "shares": null, "title": "토끼띠·돼지띠 릴스", "url": "https://www.instagram.com/reel/DhfezJUOq6e/", "views": null}, {"comments": 0, "likes": 1, "platform": "instagram", "postedDate": "2026-12-29", "saves": null, "shares": 0, "title": "소띠·개띠 릴스", "url": "https://www.instagram.com/reel/Dhh648JsHso/", "views": 134}, {"comments": 0, "likes": 0, "platform": "threads", "postedDate": "2026-12-29", "saves": null, "shares": null, "title": "보충 글", "url": "https://www.threads.com/@5eul_unse/post/DhhhfUEjrqI", "views": 4}, {"comments": 0, "likes": 0, "platform": "threads", "postedDate": "2026-12-29", "saves": null, "shares": null, "title": "저녁 글", "url": "https://www.threads.com/@5eul_unse/post/DhiCGnVj0Lq", "views": 9}], "schemaVersion": 1, "timezone": "Asia/Seoul", "updatedAt": "2026-12-30T19:39:00+09:00"};
+let daangn = FALLBACK_DAANGN, sns = FALLBACK_SNS;
+let sourceNote = '내장 스냅샷';
+const fmt = v => (v === null || v === undefined) ? '–' : Number(v).toLocaleString('ko-KR');
+const won = v => (v === null || v === undefined) ? '–' : Number(v).toLocaleString('ko-KR') + '원';
+const signWon = v => (v === null || v === undefined) ? '–' : (v > 0 ? '+' : '') + won(v);
+const cls = v => v > 0 ? 'pos' : (v < 0 ? 'neg' : '');
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function render() {
+  const s = daangn.summary || {};
+  const lastSns = (sns.daily || []).slice(-1)[0] || {};
+  const ig = lastSns.instagram || {}, th = lastSns.threads || {};
+  document.getElementById('meta').innerHTML =
+    '당근 업데이트 ' + esc(daangn.updatedAt || '–') + ' · SNS 업데이트 ' + esc(sns.updatedAt || '–') +
+    ' · 데이터 출처: ' + esc(sourceNote) + (s.note ? '<br>' + esc(s.note) : '');
+  const kpis = [
+    ['당근 누적 매출', won(s.totalRevenue), '주문 ' + fmt(s.totalOrders) + '건'],
+    ['당근 누적 광고비', won(s.totalSpend), '하루예산 ' + won(s.dailyBudget)],
+    ['당근 누적 손익', '<span class="' + cls(s.totalProfit) + '">' + signWon(s.totalProfit) + '</span>', (s.days ?? '–') + '일 기준'],
+    ['광고캐시 잔액', won(s.adCashBalance), '충전은 방장 담당'],
+    ['후기 / 단골', fmt(s.reviews) + '개 / ' + fmt(s.regulars) + '명', '평점 ' + (s.rating ?? '–')],
+    ['인스타 팔로워 · 조회', fmt(ig.followers) + '명 · ' + fmt(ig.views), (lastSns.date || '') + ' 기준'],
+    ['스레드 팔로워 · 조회', fmt(th.followers) + '명 · ' + fmt(th.views), (lastSns.date || '') + ' 기준'],
+  ];
+  document.getElementById('kpis').innerHTML = kpis.map(k =>
+    '<div class="card kpi"><div class="label">' + k[0] + '</div><div class="value">' + k[1] + '</div><div class="hint">' + k[2] + '</div></div>').join('');
+
+  const daily = daangn.daily || [];
+  const maxAbs = Math.max(1, ...daily.map(d => Math.abs(d.profit || 0)));
+  document.getElementById('chart').innerHTML = daily.map(d => {
+    const w = Math.abs(d.profit || 0) / maxAbs * 50;
+    const left = d.profit >= 0 ? 50 : 50 - w;
+    const color = d.profit >= 0 ? 'var(--good)' : 'var(--bad)';
+    return '<div class="bar-row"><span class="d">' + esc(d.date.slice(5)) + '</span>' +
+      '<div class="bar-track"><div class="bar" style="left:' + left + '%;width:' + w + '%;background:' + color + '"></div></div>' +
+      '<span class="v ' + cls(d.profit) + '">' + signWon(d.profit) + '</span></div>';
+  }).join('');
+
+  document.getElementById('daangnDaily').innerHTML =
+    '<table><tr><th>날짜</th><th>매출</th><th>광고비</th><th>손익</th><th>주문</th><th>노출</th><th>클릭</th><th>반응</th><th style="text-align:left">메모</th></tr>' +
+    daily.slice().reverse().map(d =>
+      '<tr><td>' + esc(d.date) + (d.inProgress ? ' <span class="badge">진행중</span>' : '') + '</td><td>' + won(d.revenue) + '</td><td>' + won(d.adSpend) +
+      '</td><td class="' + cls(d.profit) + '">' + signWon(d.profit) + '</td><td>' + fmt(d.orders) + '</td><td>' + fmt(d.impressions) +
+      '</td><td>' + fmt(d.clicks) + '</td><td>' + fmt(d.reactions) + '</td><td style="text-align:left;white-space:normal">' + esc(d.memo) + '</td></tr>').join('') + '</table>';
+
+  document.getElementById('activeAds').innerHTML =
+    '<table><tr><th>소재</th><th>상태</th><th>노출</th><th>클릭</th><th>CTR</th><th>반응</th><th>지출</th></tr>' +
+    (daangn.activeAds || []).map(a =>
+      '<tr><td>' + esc(a.name) + (a.isNew ? ' <span class="badge">신규</span>' : '') + '</td><td>' + esc(a.status) + '</td><td>' + fmt(a.impressions) +
+      '</td><td>' + fmt(a.clicks) + '</td><td>' + (a.ctr ?? '–') + '%</td><td>' + fmt(a.reactions) + '</td><td>' + won(a.spend) + '</td></tr>').join('') + '</table>';
+
+  document.getElementById('snsDaily').innerHTML =
+    '<table><tr><th>날짜</th><th>인스타 팔로워</th><th>인스타 조회</th><th>인스타 좋아요</th><th>인스타 댓글</th><th>프로필 방문</th><th>링크 클릭</th><th>스레드 팔로워</th><th>스레드 조회</th><th>스레드 좋아요</th><th>스레드 댓글</th></tr>' +
+    (sns.daily || []).slice().reverse().map(d => {
+      const i = d.instagram || {}, t = d.threads || {};
+      return '<tr><td>' + esc(d.date) + '</td><td>' + fmt(i.followers) + '</td><td>' + fmt(i.views) + '</td><td>' + fmt(i.likes) + '</td><td>' + fmt(i.comments) +
+        '</td><td>' + fmt(i.profileVisits) + '</td><td>' + fmt(i.linkClicks) + '</td><td>' + fmt(t.followers) + '</td><td>' + fmt(t.views) +
+        '</td><td>' + fmt(t.likes) + '</td><td>' + fmt(t.comments) + '</td></tr>';
+    }).join('') + '</table>';
+
+  document.getElementById('posts').innerHTML =
+    '<table><tr><th>게시일</th><th>플랫폼</th><th style="text-align:left">제목</th><th>조회</th><th>좋아요</th><th>댓글</th></tr>' +
+    (sns.posts || []).slice().reverse().map(p =>
+      '<tr><td>' + esc(p.postedDate) + '</td><td>' + (p.platform === 'instagram' ? '인스타그램' : '스레드') + '</td><td style="text-align:left">' +
+      (p.url ? '<a href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(p.title) + '</a>' : esc(p.title)) +
+      '</td><td>' + fmt(p.views) + '</td><td>' + fmt(p.likes) + '</td><td>' + fmt(p.comments) + '</td></tr>').join('') + '</table>';
+}
+
+async function tryFetch() {
+  let loaded = [];
+  try {
+    const r = await fetch('./daangn-daily-stats.json?t=' + Date.now(), {cache: 'no-store'});
+    if (r.ok) { daangn = await r.json(); loaded.push('당근'); }
+  } catch (e) {}
+  try {
+    const r = await fetch('./sns-daily-stats.json?t=' + Date.now(), {cache: 'no-store'});
+    if (r.ok) { sns = await r.json(); loaded.push('SNS'); }
+  } catch (e) {}
+  if (loaded.length) sourceNote = '같은 주소 JSON 자동 읽기 (' + loaded.join(' · ') + ')';
+  render();
+}
+function bindFile(id, apply) {
+  document.getElementById(id).addEventListener('change', async ev => {
+    const f = ev.target.files[0]; if (!f) return;
+    apply(JSON.parse(await f.text()));
+    sourceNote = '수동 선택 파일 (' + f.name + ')';
+    render();
+  });
+}
+bindFile('fileDaangn', d => daangn = d);
+bindFile('fileSns', d => sns = d);
+render();
+tryFetch();
+</script>
+</body>
+</html>

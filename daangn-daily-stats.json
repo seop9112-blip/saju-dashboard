@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "channel": "daangn",
+  "account": "오늘의 운세",
+  "timezone": "Asia/Seoul",
+  "updatedAt": "2026-12-30T19:28:00+09:00",
+  "summary": {
+    "days": 14,
+    "totalRevenue": 89300,
+    "totalSpend": 136790,
+    "totalProfit": -47490,
+    "totalOrders": 17,
+    "adCashBalance": 34310,
+    "dailyBudget": 10000,
+    "regulars": 24,
+    "reviews": 7,
+    "rating": 4.9,
+    "note": "12/30은 19:28 진행중 기준. null은 미측정 수치입니다."
+  },
+  "daily": [
+    { "date": "2026-12-17", "revenue": 4900, "adSpend": 10077, "profit": -5177, "impressions": 1213, "clicks": 44, "reactions": 4, "orders": 1, "memo": "첫 영업일 · 1건 (4,900원)" },
+    { "date": "2026-12-18", "revenue": 5800, "adSpend": 10184, "profit": -4384, "impressions": 1409, "clicks": null, "reactions": null, "orders": 2, "memo": "2건 (각 2,900원)" },
+    { "date": "2026-12-19", "revenue": 5900, "adSpend": 9733, "profit": -3833, "impressions": 1949, "clicks": 42, "reactions": null, "orders": 1, "memo": "1건 (5,900원) · 가격 인상 첫날" },
+    { "date": "2026-12-20", "revenue": 6900, "adSpend": 8753, "profit": -1853, "impressions": 2409, "clicks": 38, "reactions": 4, "orders": 1, "memo": "궁합 1건 (6,900원)" },
+    { "date": "2026-12-21", "revenue": 0, "adSpend": 10106, "profit": -10106, "impressions": 1742, "clicks": 41, "reactions": 0, "orders": 0, "memo": "무문의 · 무매출" },
+    { "date": "2026-12-22", "revenue": 3900, "adSpend": 9970, "profit": -6070, "impressions": 2459, "clicks": 40, "reactions": 1, "orders": 1, "memo": "재구매 1건 (3,900원)" },
+    { "date": "2026-12-23", "revenue": 0, "adSpend": 9563, "profit": -9563, "impressions": 2333, "clicks": 34, "reactions": 1, "orders": 0, "memo": "무매출" },
+    { "date": "2026-12-24", "revenue": 9800, "adSpend": 9748, "profit": 52, "impressions": 5822, "clicks": 36, "reactions": 5, "orders": 2, "memo": "첫 일일 흑자 (+52원)" },
+    { "date": "2026-12-25", "revenue": 5900, "adSpend": 9903, "profit": -4003, "impressions": 1872, "clicks": 54, "reactions": 3, "orders": 1, "memo": "1건 (5,900원)" },
+    { "date": "2026-12-26", "revenue": 5900, "adSpend": 10188, "profit": -4288, "impressions": 3331, "clicks": 45, "reactions": 3, "orders": 1, "memo": "1건 (5,900원)" },
+    { "date": "2026-12-27", "revenue": 0, "adSpend": 10077, "profit": -10077, "impressions": 2368, "clicks": 50, "reactions": 1, "orders": 0, "memo": "문의만 있음 (미결제)" },
+    { "date": "2026-12-28", "revenue": 12800, "adSpend": 10109, "profit": 2691, "impressions": 3643, "clicks": 49, "reactions": 3, "orders": 2, "memo": "2건 (6,900원 + 5,900원)" },
+    { "date": "2026-12-29", "revenue": 15700, "adSpend": 10071, "profit": 5629, "impressions": 3869, "clicks": 52, "reactions": 3, "orders": 3, "memo": "3건 (5,900원 + 9,800원)" },
+    { "date": "2026-12-30", "revenue": 11800, "adSpend": 8308, "profit": 3492, "impressions": 1917, "clicks": 42, "reactions": 2, "orders": 2, "inProgress": true, "memo": "19:28 진행중 · 2건 (각 5,900원)" }
+  ],
+  "activeAds": [
+    { "name": "신규 심플 신년운세", "status": "on", "isNew": true, "impressions": 21, "clicks": 1, "ctr": 4.77, "spend": 123, "reactions": 0 },
+    { "name": "신규 흰색 심플 종합 사주", "status": "on", "isNew": true, "impressions": 95, "clicks": 3, "ctr": 3.16, "spend": 551, "reactions": 0 },
+    { "name": "신규 일러스트 종합 사주", "status": "on", "isNew": true, "impressions": 128, "clicks": 3, "ctr": 2.35, "spend": 594, "reactions": 1 },
+    { "name": "신규 일러스트 신년운세", "status": "on", "isNew": true, "impressions": 45, "clicks": 1, "ctr": 2.23, "spend": 193, "reactions": 0 },
+    { "name": "기존 흰색 심플 종합 사주 5,900원", "status": "on", "isNew": false, "impressions": 1385, "clicks": 28, "ctr": 2.03, "spend": 5442, "reactions": 1 }
+  ]
+}
