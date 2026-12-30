@@ -14,158 +14,572 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <title>오늘의 운세 통합 실적</title>
 <style>
-:root{--bg:#0b0d12;--card:#141824;--ink:#eceae4;--muted:#8b93a7;--line:#232a3c;--accent:#d9a84e;--good:#3ecf8e;--bad:#ff6b6b;--chip:#232b3f;--track:#1c2233}
+:root{--bg:#0b0d12;--card:#141824;--ink:#eceae4;--muted:#8b93a7;--line:#232a3c;--accent:#d9a84e;--pink:#ff5c8a;--good:#3ecf8e;--bad:#ff6b6b;--chip:#232b3f;--track:#1c2233;--warn:#f0b35c}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:var(--bg);color:var(--ink);-webkit-tap-highlight-color:transparent}
-.wrap{max-width:1080px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 14px calc(40px + env(safe-area-inset-bottom))}
-h1{font-size:clamp(20px,6vw,26px);margin:0 0 4px;letter-spacing:-.02em}
-h2{font-size:16px;margin:0 0 12px}
-.sub{color:var(--muted);font-size:12.5px;margin-bottom:18px;line-height:1.6;word-break:break-word}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:var(--bg);color:var(--ink);-webkit-tap-highlight-color:transparent;max-width:100%}
+/* sticky top tab bar */
+.tabbar{position:sticky;top:0;z-index:50;padding-top:env(safe-area-inset-top);background:rgba(11,13,18,.82);-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);border-bottom:1px solid rgba(255,255,255,.07)}
+.tabs{max-width:1080px;margin:0 auto;padding:8px 14px 9px;display:flex;justify-content:center;gap:6px}
+.tab{flex:1 1 0;max-width:220px;appearance:none;border:1px solid transparent;background:transparent;color:var(--muted);font:inherit;font-size:13.5px;font-weight:700;letter-spacing:-.01em;padding:10px 4px;min-height:42px;border-radius:11px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;-webkit-tap-highlight-color:transparent;transition:background .15s,color .15s,border-color .15s}
+.tab .emoji{font-size:15px;line-height:1}
+.tab.active{color:var(--ink);background:linear-gradient(135deg,rgba(255,92,138,.22),rgba(217,168,78,.20));border-color:rgba(217,168,78,.55);box-shadow:0 2px 10px rgba(0,0,0,.25),inset 0 0 0 1px rgba(255,255,255,.04)}
+.tab:active{transform:scale(.98)}
+.wrap{max-width:1080px;margin:0 auto;padding:14px 14px calc(40px + env(safe-area-inset-bottom))}
+.panel[hidden]{display:none}
+.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin:2px 0 8px}
+.panel-info{min-width:0;flex:1 1 auto}
+.panel-title{font-size:clamp(19px,5.4vw,24px);margin:0 0 4px;letter-spacing:-.02em;display:flex;align-items:center;gap:6px;line-height:1.25}
+.updated{color:var(--muted);font-size:12px;line-height:1.55;word-break:break-word}
+.updated strong{color:var(--ink);font-weight:600}
+.nowrap{white-space:nowrap}
+.updated .meta-note{display:block;color:var(--muted);opacity:.85}
+.refresh-btn{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:5px;background:linear-gradient(135deg,rgba(255,92,138,.18),rgba(217,168,78,.18));color:var(--ink);border:1px solid rgba(217,168,78,.5);border-radius:10px;font:inherit;font-size:12.5px;font-weight:700;padding:9px 12px;min-height:38px;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.refresh-btn:disabled{opacity:.65;cursor:default}
+.refresh-btn .ico{display:inline-block;font-size:14px;line-height:1}
+.refresh-btn.loading .ico{animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.status-line{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;font-size:12px;color:var(--muted);line-height:1.5;margin-bottom:3px}
+.status-line .dot{opacity:.5}
+.refresh-status{font-size:12px;color:var(--muted)}
+.refresh-status.ok{color:var(--good)}
+.refresh-status.loading{color:var(--accent)}
+.refresh-status.warn{color:var(--warn)}
+.source{font-size:11.5px;color:var(--muted)}
+.src-note{font-size:11.5px;color:var(--muted);opacity:.8;margin:0 0 12px;line-height:1.5;word-break:break-word}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}
 .kpi .label{font-size:12px;color:var(--muted);margin-bottom:6px}
-.kpi .value{font-size:20px;font-weight:700;line-height:1.25;letter-spacing:-.01em}
+.kpi .value{font-size:20px;font-weight:700;line-height:1.25;letter-spacing:-.01em;word-break:keep-all}
 .kpi .hint{font-size:11.5px;color:var(--muted);margin-top:4px}
 .pos{color:var(--good)}.neg{color:var(--bad)}
-section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px;max-width:100%;overflow:hidden}
+h2{font-size:15px;margin:0 0 10px;letter-spacing:-.01em}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
 table{border-collapse:collapse;width:100%;font-size:12.5px;white-space:nowrap}
 th,td{padding:8px 9px;border-bottom:1px solid var(--line);text-align:right}
 th:first-child,td:first-child{text-align:left}
 th{color:var(--muted);font-weight:600}
 tr:last-child td{border-bottom:none}
+td.left,th.left{text-align:left}
+td.wrap{white-space:normal;min-width:110px}
 .badge{display:inline-block;background:var(--chip);color:var(--accent);border-radius:999px;padding:1px 8px;font-size:11px;font-weight:700}
 .bar-row{display:flex;align-items:center;gap:8px;font-size:12px;margin:5px 0}
 .bar-row .d{width:44px;color:var(--muted);flex:none}
-.bar-track{flex:1;min-width:0;height:14px;position:relative;background:var(--track);border-radius:4px}
+.bar-track{flex:1;min-width:0;height:14px;position:relative;background:var(--track);border-radius:4px;overflow:hidden}
+.bar-track::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(255,255,255,.09)}
 .bar{position:absolute;top:0;height:14px;border-radius:4px}
 .bar-row .v{width:84px;text-align:right;flex:none}
+.chart-legend{color:var(--muted);font-size:11.5px;margin-top:8px}
+.empty{color:var(--muted);font-size:12.5px;padding:6px 0}
+.ext{display:inline-block;color:var(--muted);font-size:11px;margin-left:3px}
+details.file-details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:14px;overflow:hidden}
+details.file-details summary{cursor:pointer;padding:13px 14px;font-size:13px;font-weight:700;color:var(--muted);list-style:none;display:flex;align-items:center;justify-content:space-between;-webkit-tap-highlight-color:transparent}
+details.file-details summary::-webkit-details-marker{display:none}
+details.file-details summary::after{content:"▾";font-size:12px;color:var(--muted);transition:transform .15s}
+details.file-details[open] summary::after{transform:rotate(180deg)}
+.file-details-body{padding:0 14px 14px}
 .loader{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12.5px}
-.loader label{background:var(--chip);color:var(--ink);border-radius:8px;padding:8px 12px;cursor:pointer;font-weight:600}
+.loader label{background:var(--chip);color:var(--ink);border-radius:8px;padding:8px 12px;cursor:pointer;font-weight:600;max-width:100%}
 .loader input{display:none}
-.note{color:var(--muted);font-size:12px;line-height:1.7;margin:10px 0 0}
+.note{color:var(--muted);font-size:12px;line-height:1.7;margin:10px 0 0;word-break:break-word}
 a{color:var(--accent)}
 @media (max-width:420px){
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .kpi .value{font-size:18px}
   section{padding:12px}
+  .card{padding:12px}
+  .refresh-btn{padding:8px 10px;font-size:12px}
 }
 </style>
 </head>
 <body>
+<header class="tabbar">
+  <nav class="tabs" role="tablist" aria-label="채널별 실적 탭">
+    <button type="button" class="tab active" role="tab" id="tab-daangn" data-tab="daangn" aria-controls="panel-daangn" aria-selected="true"><span class="emoji" aria-hidden="true">🥕</span> 당근</button>
+    <button type="button" class="tab" role="tab" id="tab-insta" data-tab="insta" aria-controls="panel-insta" aria-selected="false" tabindex="-1"><span class="emoji" aria-hidden="true">📸</span> 인스타</button>
+    <button type="button" class="tab" role="tab" id="tab-threads" data-tab="threads" aria-controls="panel-threads" aria-selected="false" tabindex="-1"><span class="emoji" aria-hidden="true">🧵</span> 스레드</button>
+  </nav>
+</header>
 <div class="wrap">
-<h1>오늘의 운세 통합 실적</h1>
-<div class="sub" id="meta">데이터 불러오는 중…</div>
-<div class="grid" id="kpis"></div>
-<section><h2>당근 일별 손익</h2><div id="chart"></div></section>
-<section><h2>당근 일별 실적</h2><div id="daangnDaily"></div></section>
-<section><h2>당근 켜진 광고 소재</h2><div id="activeAds"></div></section>
-<section><h2>인스타그램 · 스레드 일별 실적</h2><div id="snsDaily"></div></section>
-<section><h2>게시물별 성과</h2><div id="posts"></div></section>
-<section><h2>데이터 파일 교체</h2>
-<div class="loader">
-<label>daangn-daily-stats.json 선택<input type="file" id="fileDaangn" accept=".json,application/json"></label>
-<label>sns-daily-stats.json 선택<input type="file" id="fileSns" accept=".json,application/json"></label>
-</div>
-<p class="note">이 페이지는 같은 주소의 daangn-daily-stats.json(당근)과 sns-daily-stats.json(SNS)을 열 때마다 새로 읽습니다. 매일 밤 23:00 자동 갱신됩니다. 자동 읽기에 실패하면 배포 시점의 내장 스냅샷을 보여줍니다. "–"는 미측정(null) 수치입니다.</p>
-</section>
+
+  <!-- ===================== 당근 탭 ===================== -->
+  <div class="panel" id="panel-daangn" role="tabpanel" aria-labelledby="tab-daangn" data-panel="daangn">
+    <div class="panel-head">
+      <div class="panel-info">
+        <h1 class="panel-title"><span aria-hidden="true">🥕</span> 당근 실적</h1>
+        <div class="updated" id="daangnUpdated">기준 시각 불러오는 중…</div>
+      </div>
+      <button type="button" class="refresh-btn" id="refreshDaangn" data-channel="daangn" aria-label="당근 데이터 새로고침"><span class="ico" aria-hidden="true">↻</span> 당근 새로고침</button>
+    </div>
+    <div class="status-line">
+      <span class="refresh-status" id="statusDaangn" aria-live="polite">불러오는 중…</span>
+      <span class="dot">·</span>
+      <span class="source" id="daangnSource">데이터 출처: 내장 스냅샷</span>
+    </div>
+    <div class="src-note">저장소에 올라온 최신 JSON을 불러와요 · 화면 복귀·60초마다 자동 갱신</div>
+
+    <div class="grid" id="daangnKpis"></div>
+
+    <section>
+      <h2>당근 일별 손익</h2>
+      <div id="daangnChart"></div>
+    </section>
+
+    <section>
+      <h2>당근 일별 실적</h2>
+      <div class="table-scroll" id="daangnDaily"></div>
+    </section>
+
+    <section>
+      <h2>당근 켜진 광고 소재</h2>
+      <div class="table-scroll" id="daangnAds"></div>
+    </section>
+
+    <details class="file-details">
+      <summary>데이터 파일 교체</summary>
+      <div class="file-details-body">
+        <div class="loader">
+          <label>daangn-daily-stats.json 선택<input type="file" id="fileDaangn" accept=".json,application/json"></label>
+        </div>
+        <p class="note">이 탭은 같은 주소의 daangn-daily-stats.json(당근)을 불러옵니다. 새로고침 버튼을 누르면 저장소에 올라온 최신 JSON을 즉시 다시 읽습니다. 자동 읽기에 실패하면 마지막으로 읽은 데이터(또는 배포 시점의 내장 스냅샷)를 유지합니다. "–"는 미측정(null) 수치입니다.</p>
+      </div>
+    </details>
+  </div>
+
+  <!-- ===================== 인스타 탭 ===================== -->
+  <div class="panel" id="panel-insta" role="tabpanel" aria-labelledby="tab-insta" data-panel="insta" hidden>
+    <div class="panel-head">
+      <div class="panel-info">
+        <h1 class="panel-title"><span aria-hidden="true">📸</span> 인스타 실적</h1>
+        <div class="updated" id="instaUpdated">기준 시각 불러오는 중…</div>
+      </div>
+      <button type="button" class="refresh-btn" id="refreshInsta" data-channel="sns" aria-label="인스타 데이터 새로고침"><span class="ico" aria-hidden="true">↻</span> 인스타 새로고침</button>
+    </div>
+    <div class="status-line">
+      <span class="refresh-status" id="statusInsta" aria-live="polite">불러오는 중…</span>
+      <span class="dot">·</span>
+      <span class="source" id="instaSource">데이터 출처: 내장 스냅샷</span>
+    </div>
+    <div class="src-note">저장소에 올라온 최신 JSON을 불러와요 · 화면 복귀·60초마다 자동 갱신</div>
+
+    <div class="grid" id="instaKpis"></div>
+
+    <section>
+      <h2>인스타 일별 실적</h2>
+      <div class="table-scroll" id="instaDaily"></div>
+    </section>
+
+    <section>
+      <h2>인스타 게시물 성과</h2>
+      <div class="table-scroll" id="instaPosts"></div>
+    </section>
+
+    <details class="file-details">
+      <summary>데이터 파일 교체</summary>
+      <div class="file-details-body">
+        <div class="loader">
+          <label>sns-daily-stats.json 선택<input type="file" id="fileSnsInsta" accept=".json,application/json"></label>
+        </div>
+        <p class="note">이 탭은 같은 주소의 sns-daily-stats.json(SNS)을 불러옵니다. 새로고침 버튼을 누르면 저장소에 올라온 최신 JSON을 즉시 다시 읽습니다. 자동 읽기에 실패하면 마지막으로 읽은 데이터(또는 배포 시점의 내장 스냅샷)를 유지합니다. "–"는 미측정(null) 수치입니다.</p>
+      </div>
+    </details>
+  </div>
+
+  <!-- ===================== 스레드 탭 ===================== -->
+  <div class="panel" id="panel-threads" role="tabpanel" aria-labelledby="tab-threads" data-panel="threads" hidden>
+    <div class="panel-head">
+      <div class="panel-info">
+        <h1 class="panel-title"><span aria-hidden="true">🧵</span> 스레드 실적</h1>
+        <div class="updated" id="threadsUpdated">기준 시각 불러오는 중…</div>
+      </div>
+      <button type="button" class="refresh-btn" id="refreshThreads" data-channel="sns" aria-label="스레드 데이터 새로고침"><span class="ico" aria-hidden="true">↻</span> 스레드 새로고침</button>
+    </div>
+    <div class="status-line">
+      <span class="refresh-status" id="statusThreads" aria-live="polite">불러오는 중…</span>
+      <span class="dot">·</span>
+      <span class="source" id="threadsSource">데이터 출처: 내장 스냅샷</span>
+    </div>
+    <div class="src-note">저장소에 올라온 최신 JSON을 불러와요 · 화면 복귀·60초마다 자동 갱신</div>
+
+    <div class="grid" id="threadsKpis"></div>
+
+    <section>
+      <h2>스레드 일별 실적</h2>
+      <div class="table-scroll" id="threadsDaily"></div>
+    </section>
+
+    <section>
+      <h2>스레드 게시물 성과</h2>
+      <div class="table-scroll" id="threadsPosts"></div>
+    </section>
+
+    <details class="file-details">
+      <summary>데이터 파일 교체</summary>
+      <div class="file-details-body">
+        <div class="loader">
+          <label>sns-daily-stats.json 선택<input type="file" id="fileSnsThreads" accept=".json,application/json"></label>
+        </div>
+        <p class="note">이 탭은 같은 주소의 sns-daily-stats.json(SNS)을 불러옵니다. 새로고침 버튼을 누르면 저장소에 올라온 최신 JSON을 즉시 다시 읽습니다. 자동 읽기에 실패하면 마지막으로 읽은 데이터(또는 배포 시점의 내장 스냅샷)를 유지합니다. "–"는 미측정(null) 수치입니다.</p>
+      </div>
+    </details>
+  </div>
+
 </div>
 <script>
 const FALLBACK_DAANGN = {"account": "오늘의 운세", "activeAds": [{"clicks": 1, "ctr": 4.77, "impressions": 21, "isNew": true, "name": "신규 심플 신년운세", "reactions": 0, "spend": 123, "status": "on"}, {"clicks": 3, "ctr": 3.16, "impressions": 95, "isNew": true, "name": "신규 흰색 심플 종합 사주", "reactions": 0, "spend": 551, "status": "on"}, {"clicks": 3, "ctr": 2.35, "impressions": 128, "isNew": true, "name": "신규 일러스트 종합 사주", "reactions": 1, "spend": 594, "status": "on"}, {"clicks": 1, "ctr": 2.23, "impressions": 45, "isNew": true, "name": "신규 일러스트 신년운세", "reactions": 0, "spend": 193, "status": "on"}, {"clicks": 28, "ctr": 2.03, "impressions": 1385, "isNew": false, "name": "기존 흰색 심플 종합 사주 5,900원", "reactions": 1, "spend": 5442, "status": "on"}], "channel": "daangn", "daily": [{"adSpend": 10077, "clicks": 44, "date": "2026-12-17", "impressions": 1213, "memo": "첫 영업일 · 1건 (4,900원)", "orders": 1, "profit": -5177, "reactions": 4, "revenue": 4900}, {"adSpend": 10184, "clicks": null, "date": "2026-12-18", "impressions": 1409, "memo": "2건 (각 2,900원)", "orders": 2, "profit": -4384, "reactions": null, "revenue": 5800}, {"adSpend": 9733, "clicks": 42, "date": "2026-12-19", "impressions": 1949, "memo": "1건 (5,900원) · 가격 인상 첫날", "orders": 1, "profit": -3833, "reactions": null, "revenue": 5900}, {"adSpend": 8753, "clicks": 38, "date": "2026-12-20", "impressions": 2409, "memo": "궁합 1건 (6,900원)", "orders": 1, "profit": -1853, "reactions": 4, "revenue": 6900}, {"adSpend": 10106, "clicks": 41, "date": "2026-12-21", "impressions": 1742, "memo": "무문의 · 무매출", "orders": 0, "profit": -10106, "reactions": 0, "revenue": 0}, {"adSpend": 9970, "clicks": 40, "date": "2026-12-22", "impressions": 2459, "memo": "재구매 1건 (3,900원)", "orders": 1, "profit": -6070, "reactions": 1, "revenue": 3900}, {"adSpend": 9563, "clicks": 34, "date": "2026-12-23", "impressions": 2333, "memo": "무매출", "orders": 0, "profit": -9563, "reactions": 1, "revenue": 0}, {"adSpend": 9748, "clicks": 36, "date": "2026-12-24", "impressions": 5822, "memo": "첫 일일 흑자 (+52원)", "orders": 2, "profit": 52, "reactions": 5, "revenue": 9800}, {"adSpend": 9903, "clicks": 54, "date": "2026-12-25", "impressions": 1872, "memo": "1건 (5,900원)", "orders": 1, "profit": -4003, "reactions": 3, "revenue": 5900}, {"adSpend": 10188, "clicks": 45, "date": "2026-12-26", "impressions": 3331, "memo": "1건 (5,900원)", "orders": 1, "profit": -4288, "reactions": 3, "revenue": 5900}, {"adSpend": 10077, "clicks": 50, "date": "2026-12-27", "impressions": 2368, "memo": "문의만 있음 (미결제)", "orders": 0, "profit": -10077, "reactions": 1, "revenue": 0}, {"adSpend": 10109, "clicks": 49, "date": "2026-12-28", "impressions": 3643, "memo": "2건 (6,900원 + 5,900원)", "orders": 2, "profit": 2691, "reactions": 3, "revenue": 12800}, {"adSpend": 10071, "clicks": 52, "date": "2026-12-29", "impressions": 3869, "memo": "3건 (5,900원 + 9,800원)", "orders": 3, "profit": 5629, "reactions": 3, "revenue": 15700}, {"adSpend": 8308, "clicks": 42, "date": "2026-12-30", "impressions": 1917, "inProgress": true, "memo": "19:28 진행중 · 2건 (각 5,900원)", "orders": 2, "profit": 3492, "reactions": 2, "revenue": 11800}], "schemaVersion": 1, "summary": {"adCashBalance": 34310, "dailyBudget": 10000, "days": 14, "note": "12/30은 19:28 진행중 기준. null은 미측정 수치입니다.", "rating": 4.9, "regulars": 24, "reviews": 7, "totalOrders": 17, "totalProfit": -47490, "totalRevenue": 89300, "totalSpend": 136790}, "timezone": "Asia/Seoul", "updatedAt": "2026-12-30T19:28:00+09:00"};
 const FALLBACK_SNS = {"account": "@5eul_unse", "daily": [{"date": "2026-12-29", "instagram": {"comments": 0, "followers": 3, "likes": 1, "linkClicks": 0, "postCount": 1, "profileVisits": 1, "saves": null, "shares": 0, "views": 137}, "threads": {"comments": 0, "followers": 12, "likes": 0, "linkClicks": null, "postCount": 2, "profileVisits": null, "saves": null, "shares": null, "views": 13}}], "note": "null은 미측정 수치입니다. 추정값으로 채우지 않았습니다.", "posts": [{"comments": null, "likes": null, "platform": "instagram", "postedDate": "2026-12-27", "saves": null, "shares": null, "title": "2027년 양띠 신년운세 릴스", "url": null, "views": null}, {"comments": null, "likes": null, "platform": "instagram", "postedDate": "2026-12-28", "saves": null, "shares": null, "title": "토끼띠·돼지띠 릴스", "url": "https://www.instagram.com/reel/DhfezJUOq6e/", "views": null}, {"comments": 0, "likes": 1, "platform": "instagram", "postedDate": "2026-12-29", "saves": null, "shares": 0, "title": "소띠·개띠 릴스", "url": "https://www.instagram.com/reel/Dhh648JsHso/", "views": 134}, {"comments": 0, "likes": 0, "platform": "threads", "postedDate": "2026-12-29", "saves": null, "shares": null, "title": "보충 글", "url": "https://www.threads.com/@5eul_unse/post/DhhhfUEjrqI", "views": 4}, {"comments": 0, "likes": 0, "platform": "threads", "postedDate": "2026-12-29", "saves": null, "shares": null, "title": "저녁 글", "url": "https://www.threads.com/@5eul_unse/post/DhiCGnVj0Lq", "views": 9}], "schemaVersion": 1, "timezone": "Asia/Seoul", "updatedAt": "2026-12-30T19:39:00+09:00"};
-let daangn = FALLBACK_DAANGN, sns = FALLBACK_SNS;
-let sourceNote = '내장 스냅샷';
+const STORAGE_KEY = 'sajuDashTab';
+const TABS = ['daangn', 'insta', 'threads'];
+const URLS = { daangn: './daangn-daily-stats.json', sns: './sns-daily-stats.json' };
+const CAP = { daangn: 'Daangn', insta: 'Insta', threads: 'Threads' };
+const IDS = {
+  daangn: { updated: 'daangnUpdated', source: 'daangnSource', btn: 'refreshDaangn', status: 'statusDaangn' },
+  insta: { updated: 'instaUpdated', source: 'instaSource', btn: 'refreshInsta', status: 'statusInsta' },
+  threads: { updated: 'threadsUpdated', source: 'threadsSource', btn: 'refreshThreads', status: 'statusThreads' }
+};
+const state = {
+  daangn: FALLBACK_DAANGN,
+  sns: FALLBACK_SNS,
+  source: { daangn: '내장 스냅샷', sns: '내장 스냅샷' },
+  lastFetch: { daangn: 0, sns: 0 },
+  lastAttempt: { daangn: 0, sns: 0 },
+  loading: { daangn: false, sns: false },
+  active: 'daangn'
+};
+
 const fmt = v => (v === null || v === undefined) ? '–' : Number(v).toLocaleString('ko-KR');
+const numUnit = (v, unit) => (v === null || v === undefined) ? '–' : Number(v).toLocaleString('ko-KR') + unit;
 const won = v => (v === null || v === undefined) ? '–' : Number(v).toLocaleString('ko-KR') + '원';
 const signWon = v => (v === null || v === undefined) ? '–' : (v > 0 ? '+' : '') + won(v);
-const cls = v => v > 0 ? 'pos' : (v < 0 ? 'neg' : '');
+const pct = v => (v === null || v === undefined) ? '–' : Number(v).toLocaleString('ko-KR') + '%';
+const cls = v => (v === null || v === undefined) ? '' : (v > 0 ? 'pos' : (v < 0 ? 'neg' : ''));
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pad2 = n => String(n).padStart(2, '0');
+const clock = d => pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds());
+const fmtUpdated = iso => {
+  if (!iso) return '–';
+  const m = String(iso).match(/^(\d{4}-\d{2}-\d{2})[T ](\d{2}:\d{2})/);
+  return m ? m[1] + ' ' + m[2] : String(iso);
+};
+const kpiHtml = list => list.map(k =>
+  '<div class="card kpi"><div class="label">' + k[0] + '</div><div class="value">' + k[1] + '</div><div class="hint">' + k[2] + '</div></div>').join('');
+const emptyHtml = msg => '<div class="empty">' + esc(msg) + '</div>';
+const postTitleHtml = p => {
+  const title = esc(p.title ?? '');
+  if (!p.url) return title;
+  return '<a href="' + esc(p.url) + '" target="_blank" rel="noopener">' + title + '</a><span class="ext" aria-hidden="true">↗</span>';
+};
+const postRows = list => list.map(p =>
+  '<tr><td>' + esc(p.postedDate ?? '–') + '</td><td class="left">' + postTitleHtml(p) +
+  '</td><td>' + fmt(p.views) + '</td><td>' + fmt(p.likes) + '</td><td>' + fmt(p.comments) +
+  '</td><td>' + fmt(p.saves) + '</td><td>' + fmt(p.shares) + '</td></tr>').join('');
 
-function render() {
-  const s = daangn.summary || {};
-  const lastSns = (sns.daily || []).slice(-1)[0] || {};
-  const ig = lastSns.instagram || {}, th = lastSns.threads || {};
-  document.getElementById('meta').innerHTML =
-    '당근 업데이트 ' + esc(daangn.updatedAt || '–') + ' · SNS 업데이트 ' + esc(sns.updatedAt || '–') +
-    ' · 데이터 출처: ' + esc(sourceNote) + (s.note ? '<br>' + esc(s.note) : '');
-  const kpis = [
-    ['당근 누적 매출', won(s.totalRevenue), '주문 ' + fmt(s.totalOrders) + '건'],
-    ['당근 누적 광고비', won(s.totalSpend), '하루예산 ' + won(s.dailyBudget)],
-    ['당근 누적 손익', '<span class="' + cls(s.totalProfit) + '">' + signWon(s.totalProfit) + '</span>', (s.days ?? '–') + '일 기준'],
+function renderDaangn() {
+  const d = state.daangn || {};
+  const s = d.summary || {};
+  const daily = Array.isArray(d.daily) ? d.daily : [];
+  const ads = Array.isArray(d.activeAds) ? d.activeAds : [];
+
+  document.getElementById('daangnUpdated').innerHTML =
+    '기준 시각 <strong class="nowrap">' + esc(fmtUpdated(d.updatedAt)) + '</strong>' +
+    (s.note ? '<span class="meta-note">' + esc(s.note) + '</span>' : '');
+  document.getElementById('daangnSource').textContent = '데이터 출처: ' + state.source.daangn;
+
+  document.getElementById('daangnKpis').innerHTML = kpiHtml([
+    ['누적 매출', won(s.totalRevenue), (s.days ?? '–') + '일 기준'],
+    ['광고비', won(s.totalSpend), '하루예산 ' + won(s.dailyBudget)],
+    ['순수익', '<span class="' + cls(s.totalProfit) + '">' + signWon(s.totalProfit) + '</span>', '매출 − 광고비 · ' + (s.days ?? '–') + '일'],
+    ['주문수', fmt(s.totalOrders) + '건', (s.days ?? '–') + '일 누적'],
     ['광고캐시 잔액', won(s.adCashBalance), '충전은 방장 담당'],
-    ['후기 / 단골', fmt(s.reviews) + '개 / ' + fmt(s.regulars) + '명', '평점 ' + (s.rating ?? '–')],
-    ['인스타 팔로워 · 조회', fmt(ig.followers) + '명 · ' + fmt(ig.views), (lastSns.date || '') + ' 기준'],
-    ['스레드 팔로워 · 조회', fmt(th.followers) + '명 · ' + fmt(th.views), (lastSns.date || '') + ' 기준'],
-  ];
-  document.getElementById('kpis').innerHTML = kpis.map(k =>
-    '<div class="card kpi"><div class="label">' + k[0] + '</div><div class="value">' + k[1] + '</div><div class="hint">' + k[2] + '</div></div>').join('');
+    ['후기 / 단골 · 평점', fmt(s.reviews) + '개 · ' + fmt(s.regulars) + '명', '평점 ' + fmt(s.rating)],
+  ]);
 
-  const daily = daangn.daily || [];
-  const maxAbs = Math.max(1, ...daily.map(d => Math.abs(d.profit || 0)));
-  document.getElementById('chart').innerHTML = daily.map(d => {
-    const w = Math.abs(d.profit || 0) / maxAbs * 50;
-    const left = d.profit >= 0 ? 50 : 50 - w;
-    const color = d.profit >= 0 ? 'var(--good)' : 'var(--bad)';
-    return '<div class="bar-row"><span class="d">' + esc(d.date.slice(5)) + '</span>' +
-      '<div class="bar-track"><div class="bar" style="left:' + left + '%;width:' + w + '%;background:' + color + '"></div></div>' +
-      '<span class="v ' + cls(d.profit) + '">' + signWon(d.profit) + '</span></div>';
-  }).join('');
+  if (daily.length) {
+    const maxAbs = Math.max(1, ...daily.map(x => Math.abs(Number(x.profit) || 0)));
+    document.getElementById('daangnChart').innerHTML = daily.map(x => {
+      const has = x.profit !== null && x.profit !== undefined;
+      const p = Number(x.profit) || 0;
+      const w = has ? Math.abs(p) / maxAbs * 50 : 0;
+      const left = p >= 0 ? 50 : 50 - w;
+      const color = p >= 0 ? 'var(--good)' : 'var(--bad)';
+      const title = '매출 ' + won(x.revenue) + ' · 광고비 ' + won(x.adSpend) + ' · 손익 ' + signWon(x.profit);
+      return '<div class="bar-row" title="' + esc(title) + '"><span class="d">' + esc(String(x.date || '').slice(5)) + '</span>' +
+        '<div class="bar-track"><div class="bar" style="left:' + left + '%;width:' + w + '%;background:' + color + '"></div></div>' +
+        '<span class="v ' + cls(x.profit) + '">' + signWon(x.profit) + '</span></div>';
+    }).join('') + '<div class="chart-legend">막대 = 일별 손익(매출 − 광고비) · 초록 흑자 · 빨강 적자</div>';
+  } else {
+    document.getElementById('daangnChart').innerHTML = emptyHtml('표시할 일별 데이터가 없습니다.');
+  }
 
-  document.getElementById('daangnDaily').innerHTML =
-    '<table><tr><th>날짜</th><th>매출</th><th>광고비</th><th>손익</th><th>주문</th><th>노출</th><th>클릭</th><th>반응</th><th style="text-align:left">메모</th></tr>' +
-    daily.slice().reverse().map(d =>
-      '<tr><td>' + esc(d.date) + (d.inProgress ? ' <span class="badge">진행중</span>' : '') + '</td><td>' + won(d.revenue) + '</td><td>' + won(d.adSpend) +
-      '</td><td class="' + cls(d.profit) + '">' + signWon(d.profit) + '</td><td>' + fmt(d.orders) + '</td><td>' + fmt(d.impressions) +
-      '</td><td>' + fmt(d.clicks) + '</td><td>' + fmt(d.reactions) + '</td><td style="text-align:left;white-space:normal">' + esc(d.memo) + '</td></tr>').join('') + '</table>';
+  document.getElementById('daangnDaily').innerHTML = daily.length
+    ? '<table><tr><th>날짜</th><th>매출</th><th>광고비</th><th>손익</th><th>주문</th><th>노출</th><th>클릭</th><th>반응</th><th class="left">메모</th></tr>' +
+      daily.slice().reverse().map(x =>
+        '<tr><td>' + esc(x.date) + (x.inProgress ? ' <span class="badge">진행중</span>' : '') + '</td><td>' + won(x.revenue) + '</td><td>' + won(x.adSpend) +
+        '</td><td class="' + cls(x.profit) + '">' + signWon(x.profit) + '</td><td>' + fmt(x.orders) + '</td><td>' + fmt(x.impressions) +
+        '</td><td>' + fmt(x.clicks) + '</td><td>' + fmt(x.reactions) + '</td><td class="left wrap">' + esc(x.memo ?? '') + '</td></tr>').join('') + '</table>'
+    : emptyHtml('표시할 일별 실적이 없습니다.');
 
-  document.getElementById('activeAds').innerHTML =
-    '<table><tr><th>소재</th><th>상태</th><th>노출</th><th>클릭</th><th>CTR</th><th>반응</th><th>지출</th></tr>' +
-    (daangn.activeAds || []).map(a =>
-      '<tr><td>' + esc(a.name) + (a.isNew ? ' <span class="badge">신규</span>' : '') + '</td><td>' + esc(a.status) + '</td><td>' + fmt(a.impressions) +
-      '</td><td>' + fmt(a.clicks) + '</td><td>' + (a.ctr ?? '–') + '%</td><td>' + fmt(a.reactions) + '</td><td>' + won(a.spend) + '</td></tr>').join('') + '</table>';
-
-  document.getElementById('snsDaily').innerHTML =
-    '<table><tr><th>날짜</th><th>인스타 팔로워</th><th>인스타 조회</th><th>인스타 좋아요</th><th>인스타 댓글</th><th>프로필 방문</th><th>링크 클릭</th><th>스레드 팔로워</th><th>스레드 조회</th><th>스레드 좋아요</th><th>스레드 댓글</th></tr>' +
-    (sns.daily || []).slice().reverse().map(d => {
-      const i = d.instagram || {}, t = d.threads || {};
-      return '<tr><td>' + esc(d.date) + '</td><td>' + fmt(i.followers) + '</td><td>' + fmt(i.views) + '</td><td>' + fmt(i.likes) + '</td><td>' + fmt(i.comments) +
-        '</td><td>' + fmt(i.profileVisits) + '</td><td>' + fmt(i.linkClicks) + '</td><td>' + fmt(t.followers) + '</td><td>' + fmt(t.views) +
-        '</td><td>' + fmt(t.likes) + '</td><td>' + fmt(t.comments) + '</td></tr>';
-    }).join('') + '</table>';
-
-  document.getElementById('posts').innerHTML =
-    '<table><tr><th>게시일</th><th>플랫폼</th><th style="text-align:left">제목</th><th>조회</th><th>좋아요</th><th>댓글</th></tr>' +
-    (sns.posts || []).slice().reverse().map(p =>
-      '<tr><td>' + esc(p.postedDate) + '</td><td>' + (p.platform === 'instagram' ? '인스타그램' : '스레드') + '</td><td style="text-align:left">' +
-      (p.url ? '<a href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(p.title) + '</a>' : esc(p.title)) +
-      '</td><td>' + fmt(p.views) + '</td><td>' + fmt(p.likes) + '</td><td>' + fmt(p.comments) + '</td></tr>').join('') + '</table>';
+  document.getElementById('daangnAds').innerHTML = ads.length
+    ? '<table><tr><th>소재</th><th>상태</th><th>노출</th><th>클릭</th><th>CTR</th><th>반응</th><th>지출</th></tr>' +
+      ads.map(a =>
+        '<tr><td>' + esc(a.name) + (a.isNew ? ' <span class="badge">신규</span>' : '') + '</td><td>' + esc(a.status) + '</td><td>' + fmt(a.impressions) +
+        '</td><td>' + fmt(a.clicks) + '</td><td>' + pct(a.ctr) + '</td><td>' + fmt(a.reactions) + '</td><td>' + won(a.spend) + '</td></tr>').join('') + '</table>'
+    : emptyHtml('켜진 광고 소재가 없습니다.');
 }
 
-async function tryFetch() {
-  let loaded = [];
-  try {
-    const r = await fetch('./daangn-daily-stats.json?t=' + Date.now(), {cache: 'no-store'});
-    if (r.ok) { daangn = await r.json(); loaded.push('당근'); }
-  } catch (e) {}
-  try {
-    const r = await fetch('./sns-daily-stats.json?t=' + Date.now(), {cache: 'no-store'});
-    if (r.ok) { sns = await r.json(); loaded.push('SNS'); }
-  } catch (e) {}
-  if (loaded.length) sourceNote = '같은 주소 JSON 자동 읽기 (' + loaded.join(' · ') + ')';
-  render();
+function snsContext() {
+  const sns = state.sns || {};
+  const daily = Array.isArray(sns.daily) ? sns.daily : [];
+  const last = daily.slice(-1)[0] || {};
+  const posts = Array.isArray(sns.posts) ? sns.posts : [];
+  return { sns, daily, last, posts, date: last.date || '–' };
 }
-function bindFile(id, apply) {
-  document.getElementById(id).addEventListener('change', async ev => {
-    const f = ev.target.files[0]; if (!f) return;
-    apply(JSON.parse(await f.text()));
-    sourceNote = '수동 선택 파일 (' + f.name + ')';
-    render();
+
+function renderInsta() {
+  const { sns, daily, last, posts, date } = snsContext();
+  const ig = last.instagram || {};
+  const igPosts = posts.filter(p => p && p.platform === 'instagram');
+
+  document.getElementById('instaUpdated').innerHTML =
+    '기준 시각 <strong class="nowrap">' + esc(fmtUpdated(sns.updatedAt)) + '</strong> · <span class="nowrap">집계일 ' + esc(date) + '</span>' +
+    (sns.note ? '<span class="meta-note">' + esc(sns.note) + '</span>' : '');
+  document.getElementById('instaSource').textContent = '데이터 출처: ' + state.source.sns;
+
+  document.getElementById('instaKpis').innerHTML = kpiHtml([
+    ['팔로워', numUnit(ig.followers, '명'), date + ' 기준'],
+    ['조회수', fmt(ig.views), date + ' 기준'],
+    ['좋아요', fmt(ig.likes), date + ' 기준'],
+    ['댓글', fmt(ig.comments), date + ' 기준'],
+    ['공유', fmt(ig.shares), date + ' 기준'],
+    ['프로필 방문', fmt(ig.profileVisits), date + ' 기준'],
+    ['링크 클릭', fmt(ig.linkClicks), date + ' 기준'],
+    ['게시 건수', numUnit(ig.postCount, '건'), '누적 게시물 ' + igPosts.length + '건'],
+  ]);
+
+  document.getElementById('instaDaily').innerHTML = daily.length
+    ? '<table><tr><th>날짜</th><th>팔로워</th><th>조회수</th><th>좋아요</th><th>댓글</th><th>저장</th><th>공유</th><th>프로필 방문</th><th>링크 클릭</th><th>게시</th></tr>' +
+      daily.slice().reverse().map(d => {
+        const i = d.instagram || {};
+        return '<tr><td>' + esc(d.date) + '</td><td>' + fmt(i.followers) + '</td><td>' + fmt(i.views) +
+          '</td><td>' + fmt(i.likes) + '</td><td>' + fmt(i.comments) + '</td><td>' + fmt(i.saves) +
+          '</td><td>' + fmt(i.shares) + '</td><td>' + fmt(i.profileVisits) + '</td><td>' + fmt(i.linkClicks) +
+          '</td><td>' + fmt(i.postCount) + '</td></tr>';
+      }).join('') + '</table>'
+    : emptyHtml('표시할 일별 실적이 없습니다.');
+
+  document.getElementById('instaPosts').innerHTML = igPosts.length
+    ? '<table><tr><th>게시일</th><th class="left">제목</th><th>조회</th><th>좋아요</th><th>댓글</th><th>저장</th><th>공유</th></tr>' +
+      postRows(igPosts.slice().reverse()) + '</table>'
+    : emptyHtml('인스타그램 게시물이 없습니다.');
+}
+
+function renderThreads() {
+  const { sns, daily, last, posts, date } = snsContext();
+  const th = last.threads || {};
+  const thPosts = posts.filter(p => p && p.platform === 'threads');
+
+  document.getElementById('threadsUpdated').innerHTML =
+    '기준 시각 <strong class="nowrap">' + esc(fmtUpdated(sns.updatedAt)) + '</strong> · <span class="nowrap">집계일 ' + esc(date) + '</span>' +
+    (sns.note ? '<span class="meta-note">' + esc(sns.note) + '</span>' : '');
+  document.getElementById('threadsSource').textContent = '데이터 출처: ' + state.source.sns;
+
+  document.getElementById('threadsKpis').innerHTML = kpiHtml([
+    ['팔로워', numUnit(th.followers, '명'), date + ' 기준'],
+    ['조회수', fmt(th.views), date + ' 기준'],
+    ['좋아요', fmt(th.likes), date + ' 기준'],
+    ['댓글', fmt(th.comments), date + ' 기준'],
+    ['게시 건수', numUnit(th.postCount, '건'), '누적 게시물 ' + thPosts.length + '건'],
+  ]);
+
+  document.getElementById('threadsDaily').innerHTML = daily.length
+    ? '<table><tr><th>날짜</th><th>팔로워</th><th>조회수</th><th>좋아요</th><th>댓글</th><th>공유</th><th>게시</th></tr>' +
+      daily.slice().reverse().map(d => {
+        const t = d.threads || {};
+        return '<tr><td>' + esc(d.date) + '</td><td>' + fmt(t.followers) + '</td><td>' + fmt(t.views) +
+          '</td><td>' + fmt(t.likes) + '</td><td>' + fmt(t.comments) + '</td><td>' + fmt(t.shares) +
+          '</td><td>' + fmt(t.postCount) + '</td></tr>';
+      }).join('') + '</table>'
+    : emptyHtml('표시할 일별 실적이 없습니다.');
+
+  document.getElementById('threadsPosts').innerHTML = thPosts.length
+    ? '<table><tr><th>게시일</th><th class="left">제목</th><th>조회</th><th>좋아요</th><th>댓글</th><th>저장</th><th>공유</th></tr>' +
+      postRows(thPosts.slice().reverse()) + '</table>'
+    : emptyHtml('스레드 게시물이 없습니다.');
+}
+
+function renderAll() {
+  renderDaangn();
+  renderInsta();
+  renderThreads();
+}
+
+function setStatus(tab, text, kind) {
+  const el = document.getElementById(IDS[tab].status);
+  if (!el) return;
+  el.textContent = text;
+  el.className = 'refresh-status' + (kind ? ' ' + kind : '');
+}
+
+function setLoadingBtn(tab, on) {
+  const btn = document.getElementById(IDS[tab].btn);
+  if (!btn) return;
+  btn.disabled = on;
+  btn.classList.toggle('loading', on);
+  btn.setAttribute('aria-busy', on ? 'true' : 'false');
+}
+
+async function refreshChannel(channel, tab, quiet) {
+  if (state.loading[channel]) return false;
+  state.loading[channel] = true;
+  const tabsForChannel = channel === 'daangn' ? ['daangn'] : ['insta', 'threads'];
+  state.lastAttempt[channel] = Date.now();
+
+  if (!quiet) {
+    tabsForChannel.forEach(t => setLoadingBtn(t, true));
+    if (tab) setStatus(tab, '갱신 중...', 'loading');
+  }
+
+  let ok = false;
+  try {
+    const r = await fetch(URLS[channel] + '?t=' + Date.now(), { cache: 'no-store' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const data = await r.json();
+    if (!data || typeof data !== 'object') throw new Error('잘못된 JSON');
+    if (channel === 'daangn') {
+      state.daangn = data;
+      state.source.daangn = '같은 주소 JSON 자동 읽기';
+    } else {
+      state.sns = data;
+      state.source.sns = '같은 주소 JSON 자동 읽기';
+    }
+    state.lastFetch[channel] = Date.now();
+    ok = true;
+    renderAll();
+    const stamp = clock(new Date());
+    tabsForChannel.forEach(t => setStatus(t, '방금 확인됨 · ' + stamp, 'ok'));
+  } catch (e) {
+    // 실패 시 기존 데이터 유지 + 조용히 안내
+    const stamp = clock(new Date());
+    if (!quiet && tab) {
+      setStatus(tab, '갱신 실패 · 기존 데이터 유지 · ' + stamp, 'warn');
+    } else {
+      tabsForChannel.forEach(t => setStatus(t, '자동 갱신 실패 · 기존 데이터 유지 · ' + stamp, 'warn'));
+    }
+  } finally {
+    state.loading[channel] = false;
+    tabsForChannel.forEach(t => setLoadingBtn(t, false));
+  }
+  return ok;
+}
+
+function manualRefresh(tab) {
+  const channel = tab === 'daangn' ? 'daangn' : 'sns';
+  if (state.loading[channel]) {
+    setStatus(tab, '갱신 중...', 'loading');
+    return;
+  }
+  return refreshChannel(channel, tab, false);
+}
+
+function switchTab(tab, opts) {
+  opts = opts || {};
+  if (!TABS.includes(tab)) tab = 'daangn';
+  state.active = tab;
+  TABS.forEach(t => {
+    const btn = document.getElementById('tab-' + t);
+    const panel = document.getElementById('panel-' + t);
+    const on = t === tab;
+    btn.classList.toggle('active', on);
+    btn.setAttribute('aria-selected', on ? 'true' : 'false');
+    btn.tabIndex = on ? 0 : -1;
+    panel.hidden = !on;
+  });
+  try { localStorage.setItem(STORAGE_KEY, tab); } catch (e) {}
+  if (!opts.initial) window.scrollTo(0, 0);
+
+  if (!opts.initial) {
+    const channel = tab === 'daangn' ? 'daangn' : 'sns';
+    if (Date.now() - (state.lastAttempt[channel] || 0) > 30000) {
+      refreshChannel(channel, tab, true);
+    }
+  }
+}
+
+function bindFile(id, channel, tab) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.addEventListener('change', async ev => {
+    const f = ev.target.files && ev.target.files[0];
+    if (!f) return;
+    try {
+      const data = JSON.parse(await f.text());
+      if (channel === 'daangn') state.daangn = data;
+      else state.sns = data;
+      state.source[channel] = '수동 선택 파일 (' + f.name + ')';
+      state.lastFetch[channel] = Date.now();
+      state.lastAttempt[channel] = Date.now();
+      renderAll();
+      const stamp = clock(new Date());
+      if (channel === 'daangn') setStatus('daangn', '수동 파일 적용 · ' + stamp, 'ok');
+      else {
+        setStatus('insta', '수동 파일 적용 · ' + stamp, 'ok');
+        setStatus('threads', '수동 파일 적용 · ' + stamp, 'ok');
+      }
+    } catch (err) {
+      const stamp = clock(new Date());
+      setStatus(tab, '파일을 읽지 못했습니다 · ' + stamp, 'warn');
+    }
+    try { ev.target.value = ''; } catch (e) {}
   });
 }
-bindFile('fileDaangn', d => daangn = d);
-bindFile('fileSns', d => sns = d);
-render();
-tryFetch();
+
+// 탭 버튼
+document.querySelectorAll('.tab').forEach(btn => {
+  btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+  btn.addEventListener('keydown', ev => {
+    if (ev.key !== 'ArrowLeft' && ev.key !== 'ArrowRight') return;
+    ev.preventDefault();
+    const idx = TABS.indexOf(state.active);
+    const next = TABS[(idx + (ev.key === 'ArrowRight' ? 1 : TABS.length - 1)) % TABS.length];
+    switchTab(next);
+    document.getElementById('tab-' + next).focus();
+  });
+});
+
+// 채널별 새로고침 버튼
+document.getElementById('refreshDaangn').addEventListener('click', () => manualRefresh('daangn'));
+document.getElementById('refreshInsta').addEventListener('click', () => manualRefresh('insta'));
+document.getElementById('refreshThreads').addEventListener('click', () => manualRefresh('threads'));
+
+// 수동 파일 교체
+bindFile('fileDaangn', 'daangn', 'daangn');
+bindFile('fileSnsInsta', 'sns', 'insta');
+bindFile('fileSnsThreads', 'sns', 'threads');
+
+// 자동 갱신: 화면 복귀 시 + 열어 둔 동안 60초마다 (활성 탭 JSON만 가볍게)
+function autoRefreshActive() {
+  if (state.loading[state.active === 'daangn' ? 'daangn' : 'sns']) return;
+  if (state.active === 'daangn') refreshChannel('daangn', 'daangn', true);
+  else refreshChannel('sns', state.active, true);
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') autoRefreshActive();
+});
+setInterval(() => {
+  if (document.visibilityState === 'visible') autoRefreshActive();
+}, 60000);
+
+// 초기화
+renderAll();
+let savedTab = 'daangn';
+try { savedTab = localStorage.getItem(STORAGE_KEY) || 'daangn'; } catch (e) {}
+if (!TABS.includes(savedTab)) savedTab = 'daangn';
+switchTab(savedTab, { initial: true });
+Promise.all([
+  refreshChannel('daangn', 'daangn', true),
+  refreshChannel('sns', 'insta', true)
+]);
 </script>
 </body>
 </html>
