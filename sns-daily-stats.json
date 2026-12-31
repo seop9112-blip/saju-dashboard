@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "account": "@5eul_unse",
   "timezone": "Asia/Seoul",
-  "updatedAt": "2026-12-30T22:52:00+09:00",
+  "updatedAt": "2026-12-31T22:52:00+09:00",
   "note": "null은 미측정 수치입니다. 추정값으로 채우지 않았습니다.",
   "daily": [
     {
@@ -54,6 +54,31 @@
         "shares": 0,
         "postCount": 3
       }
+    },
+    {
+      "date": "2026-12-31",
+      "instagram": {
+        "followers": 5,
+        "views": 5,
+        "likes": 0,
+        "comments": 1,
+        "profileVisits": 2,
+        "linkClicks": 0,
+        "saves": 0,
+        "shares": 0,
+        "postCount": 0
+      },
+      "threads": {
+        "followers": 13,
+        "views": 23,
+        "likes": 0,
+        "comments": 0,
+        "profileVisits": null,
+        "linkClicks": 0,
+        "saves": null,
+        "shares": 0,
+        "postCount": 1
+      }
     }
   ],
   "posts": [
@@ -62,7 +87,7 @@
       "likes": 1,
       "platform": "instagram",
       "postedDate": "2026-12-27",
-      "saves": null,
+      "saves": 1,
       "shares": 0,
       "title": "2027년 양띠 신년운세 릴스",
       "url": "https://www.instagram.com/reel/Dhc3Ln_MJhN/",
@@ -76,30 +101,30 @@
       "views": 116,
       "likes": 1,
       "comments": 0,
-      "saves": null,
+      "saves": 0,
       "shares": 0
     },
     {
-      "comments": null,
-      "likes": null,
+      "comments": 0,
+      "likes": 2,
       "platform": "instagram",
       "postedDate": "2026-12-28",
-      "saves": null,
-      "shares": null,
+      "saves": 0,
+      "shares": 0,
       "title": "토끼띠·돼지띠 릴스",
-      "url": "https://www.instagram.com/reel/DhfezJUOq6e/",
-      "views": null
+      "url": "https://www.instagram.com/reel/DhfgA8OOjId/",
+      "views": 144
     },
     {
       "comments": 0,
       "likes": 1,
       "platform": "instagram",
       "postedDate": "2026-12-29",
-      "saves": null,
+      "saves": 0,
       "shares": 0,
       "title": "소띠·개띠 릴스",
       "url": "https://www.instagram.com/reel/Dhh648JsHso/",
-      "views": 140
+      "views": 144
     },
     {
       "comments": 0,
@@ -128,10 +153,10 @@
       "postedDate": "2026-12-30",
       "title": "호랑이띠·말띠 릴스",
       "url": "https://www.instagram.com/reel/DhkgrYvPFEW/",
-      "views": 77,
+      "views": 134,
       "likes": 1,
-      "comments": 0,
-      "saves": null,
+      "comments": 1,
+      "saves": 0,
       "shares": 0
     },
     {
@@ -161,6 +186,17 @@
       "postedDate": "2026-12-30",
       "title": "오늘 밤 딱 5명만 사주 봐줄게",
       "url": "https://www.threads.com/@5eul_unse/post/DhkmR3UkznG",
+      "views": null,
+      "likes": 0,
+      "comments": null,
+      "saves": null,
+      "shares": 0
+    },
+    {
+      "platform": "threads",
+      "postedDate": "2026-12-31",
+      "title": "2026년 마지막 날, 마음에 제일 걸리는 건",
+      "url": "https://www.threads.com/@5eul_unse/post/Dhl576pE2AY",
       "views": null,
       "likes": 0,
       "comments": null,
