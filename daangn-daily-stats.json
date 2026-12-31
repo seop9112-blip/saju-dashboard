@@ -3,7 +3,7 @@
   "channel": "daangn",
   "account": "오늘의 운세",
   "timezone": "Asia/Seoul",
-  "updatedAt": "2026-12-31T23:20:00+09:00",
+  "updatedAt": "2026-12-31T23:42:00+09:00",
   "summary": {
     "days": 15,
     "totalRevenue": 95200,
@@ -15,19 +15,19 @@
     "regulars": 25,
     "reviews": 7,
     "rating": 4.9,
-    "note": "12/31 23:20 수집 기준(마감 직전 · 08시 최종 정산 전). null은 미측정 수치입니다."
+    "note": "12/31 23:42 수집 기준(마감 직전 · 08시 최종 정산 전). null은 미측정 수치입니다."
   },
   "today": {
     "date": "2026-12-31",
-    "asOf": "2026-12-31T23:20:00+09:00",
+    "asOf": "2026-12-31T23:42:00+09:00",
     "status": "마감 직전",
     "revenue": 5900,
     "adSpend": 9986,
     "profit": -4086,
     "orders": 1,
-    "impressions": 3148,
+    "impressions": 3184,
     "clicks": 59,
-    "ctr": 1.87,
+    "ctr": 1.85,
     "reactions": 3,
     "headerSpend": 9986,
     "tableSpend": 9986,
@@ -35,7 +35,7 @@
     "dailyBudget": 10000,
     "remainingBudget": 14,
     "activeAds": 5,
-    "memo": "23:20 기준 · 새 문의 1건(종합 사주 결제) · 그룹 헤더 9,986원 사용 = 표 지출 9,986원 · 남은 예산 14원 · 반응 3건(채팅 1·단골 1·관심 1) · 12/30 최종 정산 변동 없음"
+    "memo": "23:42 기준 · 무료 추가 질문 1건 응대 완료(23:38) · 그룹 헤더 9,986원 사용 = 표 지출 9,986원 · 남은 예산 14원 · 노출 3,148→3,184(+36) · 클릭·반응·지출 변동 없음"
   },
   "daily": [
     {"date": "2026-12-17", "revenue": 4900, "adSpend": 10077, "profit": -5177, "impressions": 1213, "clicks": 44, "reactions": 4, "orders": 1, "memo": "첫 영업일 · 1건 (4,900원)"},
