@@ -84,7 +84,26 @@ details.file-details[open] summary::after{transform:rotate(180deg)}
 .loader input{display:none}
 .note{color:var(--muted);font-size:12px;line-height:1.7;margin:10px 0 0;word-break:break-word}
 a{color:var(--accent)}
+/* 오늘 실시간 현황 카드 (당근 탭 최상단) */
+.today-card{position:relative;background:linear-gradient(135deg,rgba(255,92,138,.18),rgba(217,168,78,.15) 42%,var(--card) 80%);border:1px solid rgba(217,168,78,.6);border-radius:16px;padding:14px;margin-bottom:14px;box-shadow:0 4px 18px rgba(0,0,0,.3);overflow:hidden}
+.today-card[hidden]{display:none}
+.today-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 8px;margin-bottom:10px}
+.today-title{font-size:15.5px;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;gap:5px}
+.today-badge{font-size:11.5px;font-weight:700;color:var(--accent);background:rgba(217,168,78,.14);border:1px solid rgba(217,168,78,.45);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.today-main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:10px}
+.tm-block{background:rgba(11,13,18,.5);border:1px solid rgba(255,255,255,.07);border-radius:11px;padding:10px 12px;min-width:0}
+.tm-label{font-size:11.5px;color:var(--muted);margin-bottom:3px}
+.tm-value{font-size:23px;font-weight:800;line-height:1.2;letter-spacing:-.02em;word-break:keep-all}
+.tm-hint{font-size:11px;color:var(--muted);margin-top:3px}
+.today-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.today-item{background:rgba(11,13,18,.38);border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:8px 9px;min-width:0}
+.ti-label{font-size:11px;color:var(--muted);margin-bottom:2px}
+.ti-value{font-size:14px;font-weight:700;line-height:1.3;word-break:keep-all}
+.ti-hint{font-size:10.5px;color:var(--muted);margin-top:2px;line-height:1.4}
+.today-memo{font-size:11.5px;color:var(--muted);margin-top:9px;line-height:1.5}
+@media (max-width:600px){.today-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:420px){
+  .tm-value{font-size:20px}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .kpi .value{font-size:18px}
   section{padding:12px}
@@ -118,6 +137,8 @@ a{color:var(--accent)}
       <span class="source" id="daangnSource">데이터 출처: 내장 스냅샷</span>
     </div>
     <div class="src-note">저장소에 올라온 최신 JSON을 불러와요 · 화면 복귀·60초마다 자동 갱신</div>
+
+    <div class="today-card" id="daangnToday" hidden></div>
 
     <div class="grid" id="daangnKpis"></div>
 
@@ -227,8 +248,8 @@ a{color:var(--accent)}
 
 </div>
 <script>
-const FALLBACK_DAANGN = {"account": "오늘의 운세", "activeAds": [{"clicks": 1, "ctr": 4.77, "impressions": 21, "isNew": true, "name": "신규 심플 신년운세", "reactions": 0, "spend": 123, "status": "on"}, {"clicks": 3, "ctr": 3.16, "impressions": 95, "isNew": true, "name": "신규 흰색 심플 종합 사주", "reactions": 0, "spend": 551, "status": "on"}, {"clicks": 3, "ctr": 2.35, "impressions": 128, "isNew": true, "name": "신규 일러스트 종합 사주", "reactions": 1, "spend": 594, "status": "on"}, {"clicks": 1, "ctr": 2.23, "impressions": 45, "isNew": true, "name": "신규 일러스트 신년운세", "reactions": 0, "spend": 193, "status": "on"}, {"clicks": 28, "ctr": 2.03, "impressions": 1385, "isNew": false, "name": "기존 흰색 심플 종합 사주 5,900원", "reactions": 1, "spend": 5442, "status": "on"}], "channel": "daangn", "daily": [{"adSpend": 10077, "clicks": 44, "date": "2026-12-17", "impressions": 1213, "memo": "첫 영업일 · 1건 (4,900원)", "orders": 1, "profit": -5177, "reactions": 4, "revenue": 4900}, {"adSpend": 10184, "clicks": null, "date": "2026-12-18", "impressions": 1409, "memo": "2건 (각 2,900원)", "orders": 2, "profit": -4384, "reactions": null, "revenue": 5800}, {"adSpend": 9733, "clicks": 42, "date": "2026-12-19", "impressions": 1949, "memo": "1건 (5,900원) · 가격 인상 첫날", "orders": 1, "profit": -3833, "reactions": null, "revenue": 5900}, {"adSpend": 8753, "clicks": 38, "date": "2026-12-20", "impressions": 2409, "memo": "궁합 1건 (6,900원)", "orders": 1, "profit": -1853, "reactions": 4, "revenue": 6900}, {"adSpend": 10106, "clicks": 41, "date": "2026-12-21", "impressions": 1742, "memo": "무문의 · 무매출", "orders": 0, "profit": -10106, "reactions": 0, "revenue": 0}, {"adSpend": 9970, "clicks": 40, "date": "2026-12-22", "impressions": 2459, "memo": "재구매 1건 (3,900원)", "orders": 1, "profit": -6070, "reactions": 1, "revenue": 3900}, {"adSpend": 9563, "clicks": 34, "date": "2026-12-23", "impressions": 2333, "memo": "무매출", "orders": 0, "profit": -9563, "reactions": 1, "revenue": 0}, {"adSpend": 9748, "clicks": 36, "date": "2026-12-24", "impressions": 5822, "memo": "첫 일일 흑자 (+52원)", "orders": 2, "profit": 52, "reactions": 5, "revenue": 9800}, {"adSpend": 9903, "clicks": 54, "date": "2026-12-25", "impressions": 1872, "memo": "1건 (5,900원)", "orders": 1, "profit": -4003, "reactions": 3, "revenue": 5900}, {"adSpend": 10188, "clicks": 45, "date": "2026-12-26", "impressions": 3331, "memo": "1건 (5,900원)", "orders": 1, "profit": -4288, "reactions": 3, "revenue": 5900}, {"adSpend": 10077, "clicks": 50, "date": "2026-12-27", "impressions": 2368, "memo": "문의만 있음 (미결제)", "orders": 0, "profit": -10077, "reactions": 1, "revenue": 0}, {"adSpend": 10109, "clicks": 49, "date": "2026-12-28", "impressions": 3643, "memo": "2건 (6,900원 + 5,900원)", "orders": 2, "profit": 2691, "reactions": 3, "revenue": 12800}, {"adSpend": 10071, "clicks": 52, "date": "2026-12-29", "impressions": 3869, "memo": "3건 (5,900원 + 9,800원)", "orders": 3, "profit": 5629, "reactions": 3, "revenue": 15700}, {"adSpend": 8308, "clicks": 42, "date": "2026-12-30", "impressions": 1917, "inProgress": true, "memo": "19:28 진행중 · 2건 (각 5,900원)", "orders": 2, "profit": 3492, "reactions": 2, "revenue": 11800}], "schemaVersion": 1, "summary": {"adCashBalance": 34310, "dailyBudget": 10000, "days": 14, "note": "12/30은 19:28 진행중 기준. null은 미측정 수치입니다.", "rating": 4.9, "regulars": 24, "reviews": 7, "totalOrders": 17, "totalProfit": -47490, "totalRevenue": 89300, "totalSpend": 136790}, "timezone": "Asia/Seoul", "updatedAt": "2026-12-30T19:28:00+09:00"};
-const FALLBACK_SNS = {"account": "@5eul_unse", "daily": [{"date": "2026-12-29", "instagram": {"comments": 0, "followers": 3, "likes": 1, "linkClicks": 0, "postCount": 1, "profileVisits": 1, "saves": null, "shares": 0, "views": 137}, "threads": {"comments": 0, "followers": 12, "likes": 0, "linkClicks": null, "postCount": 2, "profileVisits": null, "saves": null, "shares": null, "views": 13}}], "note": "null은 미측정 수치입니다. 추정값으로 채우지 않았습니다.", "posts": [{"comments": null, "likes": null, "platform": "instagram", "postedDate": "2026-12-27", "saves": null, "shares": null, "title": "2027년 양띠 신년운세 릴스", "url": null, "views": null}, {"comments": null, "likes": null, "platform": "instagram", "postedDate": "2026-12-28", "saves": null, "shares": null, "title": "토끼띠·돼지띠 릴스", "url": "https://www.instagram.com/reel/DhfezJUOq6e/", "views": null}, {"comments": 0, "likes": 1, "platform": "instagram", "postedDate": "2026-12-29", "saves": null, "shares": 0, "title": "소띠·개띠 릴스", "url": "https://www.instagram.com/reel/Dhh648JsHso/", "views": 134}, {"comments": 0, "likes": 0, "platform": "threads", "postedDate": "2026-12-29", "saves": null, "shares": null, "title": "보충 글", "url": "https://www.threads.com/@5eul_unse/post/DhhhfUEjrqI", "views": 4}, {"comments": 0, "likes": 0, "platform": "threads", "postedDate": "2026-12-29", "saves": null, "shares": null, "title": "저녁 글", "url": "https://www.threads.com/@5eul_unse/post/DhiCGnVj0Lq", "views": 9}], "schemaVersion": 1, "timezone": "Asia/Seoul", "updatedAt": "2026-12-30T19:39:00+09:00"};
+const FALLBACK_DAANGN = {"account": "오늘의 운세", "activeAds": [{"clicks": 2, "ctr": 3.45, "impressions": 58, "isNew": true, "name": "신규 심플 신년운세", "reactions": 0, "spend": 247, "status": "on"}, {"clicks": 6, "ctr": 3.2, "impressions": 188, "isNew": true, "name": "신규 흰색 심플 종합 사주", "reactions": 0, "spend": 1002, "status": "on"}, {"clicks": 4, "ctr": 2.05, "impressions": 196, "isNew": true, "name": "신규 일러스트 종합 사주", "reactions": 1, "spend": 718, "status": "on"}, {"clicks": 1, "ctr": 1.13, "impressions": 89, "isNew": true, "name": "신규 일러스트 신년운세", "reactions": 0, "spend": 193, "status": "on"}, {"clicks": 34, "ctr": 2.29, "impressions": 1485, "isNew": false, "name": "기존 흰색 심플 종합 사주 5,900원", "reactions": 1, "spend": 6272, "status": "on"}], "channel": "daangn", "daily": [{"adSpend": 10077, "clicks": 44, "date": "2026-12-17", "impressions": 1213, "memo": "첫 영업일 · 1건 (4,900원)", "orders": 1, "profit": -5177, "reactions": 4, "revenue": 4900}, {"adSpend": 10184, "clicks": null, "date": "2026-12-18", "impressions": 1409, "memo": "2건 (각 2,900원)", "orders": 2, "profit": -4384, "reactions": null, "revenue": 5800}, {"adSpend": 9733, "clicks": 42, "date": "2026-12-19", "impressions": 1949, "memo": "1건 (5,900원) · 가격 인상 첫날", "orders": 1, "profit": -3833, "reactions": null, "revenue": 5900}, {"adSpend": 8753, "clicks": 38, "date": "2026-12-20", "impressions": 2409, "memo": "궁합 1건 (6,900원)", "orders": 1, "profit": -1853, "reactions": 4, "revenue": 6900}, {"adSpend": 10106, "clicks": 41, "date": "2026-12-21", "impressions": 1742, "memo": "무문의 · 무매출", "orders": 0, "profit": -10106, "reactions": 0, "revenue": 0}, {"adSpend": 9970, "clicks": 40, "date": "2026-12-22", "impressions": 2459, "memo": "재구매 1건 (3,900원)", "orders": 1, "profit": -6070, "reactions": 1, "revenue": 3900}, {"adSpend": 9563, "clicks": 34, "date": "2026-12-23", "impressions": 2333, "memo": "무매출", "orders": 0, "profit": -9563, "reactions": 1, "revenue": 0}, {"adSpend": 9748, "clicks": 36, "date": "2026-12-24", "impressions": 5822, "memo": "첫 일일 흑자 (+52원)", "orders": 2, "profit": 52, "reactions": 5, "revenue": 9800}, {"adSpend": 9903, "clicks": 54, "date": "2026-12-25", "impressions": 1872, "memo": "1건 (5,900원)", "orders": 1, "profit": -4003, "reactions": 3, "revenue": 5900}, {"adSpend": 10188, "clicks": 45, "date": "2026-12-26", "impressions": 3331, "memo": "1건 (5,900원)", "orders": 1, "profit": -4288, "reactions": 3, "revenue": 5900}, {"adSpend": 10077, "clicks": 50, "date": "2026-12-27", "impressions": 2368, "memo": "문의만 있음 (미결제)", "orders": 0, "profit": -10077, "reactions": 1, "revenue": 0}, {"adSpend": 10109, "clicks": 49, "date": "2026-12-28", "impressions": 3643, "memo": "2건 (6,900원 + 5,900원)", "orders": 2, "profit": 2691, "reactions": 3, "revenue": 12800}, {"adSpend": 10071, "clicks": 52, "date": "2026-12-29", "impressions": 3869, "memo": "3건 (5,900원 + 9,800원)", "orders": 3, "profit": 5629, "reactions": 3, "revenue": 15700}, {"adSpend": 9679, "clicks": 54, "date": "2026-12-30", "impressions": 2343, "memo": "2건 (각 5,900원)", "orders": 2, "profit": 2121, "reactions": 2, "revenue": 11800}], "schemaVersion": 1, "summary": {"adCashBalance": 29000, "dailyBudget": 10000, "days": 14, "note": "12/31 09:29 수집 기준(오늘 실시간 현황은 today). null은 미측정 수치입니다.", "rating": 4.9, "regulars": 24, "reviews": 7, "totalOrders": 17, "totalProfit": -48861, "totalRevenue": 89300, "totalSpend": 138161}, "timezone": "Asia/Seoul", "today": {"activeAds": 5, "adCash": 29000, "adSpend": 3939, "asOf": "2026-12-31T09:29:00+09:00", "clicks": 20, "ctr": 1.96, "dailyBudget": 10000, "date": "2026-12-31", "headerSpend": 3939, "impressions": 1018, "memo": "09:29 기준 · 새 문의·주문 없음 · 오늘 성과 표 지출 3,939원 = 그룹 헤더 3,939원", "orders": 0, "profit": -3939, "reactions": 0, "remainingBudget": 6061, "revenue": 0, "status": "집계 중", "tableSpend": 3939}, "updatedAt": "2026-12-31T09:31:00+09:00"};
+const FALLBACK_SNS = {"account": "@5eul_unse", "daily": [{"date": "2026-12-29", "instagram": {"comments": 0, "followers": 3, "likes": 1, "linkClicks": 0, "postCount": 1, "profileVisits": 1, "saves": null, "shares": 0, "views": 137}, "threads": {"comments": 0, "followers": 12, "likes": 0, "linkClicks": null, "postCount": 2, "profileVisits": null, "saves": null, "shares": null, "views": 13}}, {"date": "2026-12-30", "instagram": {"comments": 0, "followers": 3, "likes": 1, "linkClicks": 0, "postCount": 1, "profileVisits": 0, "saves": 0, "shares": 0, "views": 93}, "threads": {"comments": 0, "followers": 12, "likes": 0, "linkClicks": 0, "postCount": 3, "profileVisits": null, "saves": null, "shares": 0, "views": 18}}], "note": "null은 미측정 수치입니다. 추정값으로 채우지 않았습니다.", "posts": [{"comments": 0, "likes": 1, "platform": "instagram", "postedDate": "2026-12-27", "saves": null, "shares": 0, "title": "2027년 양띠 신년운세 릴스", "url": "https://www.instagram.com/reel/Dhc3Ln_MJhN/", "views": 76}, {"comments": 0, "likes": 1, "platform": "instagram", "postedDate": "2026-12-28", "saves": null, "shares": 0, "title": "2027년 돈 새기 쉬운 띠 TOP 3 릴스", "url": "https://www.instagram.com/reel/Dhe0oSYsOdv/", "views": 116}, {"comments": null, "likes": null, "platform": "instagram", "postedDate": "2026-12-28", "saves": null, "shares": null, "title": "토끼띠·돼지띠 릴스", "url": "https://www.instagram.com/reel/DhfezJUOq6e/", "views": null}, {"comments": 0, "likes": 1, "platform": "instagram", "postedDate": "2026-12-29", "saves": null, "shares": 0, "title": "소띠·개띠 릴스", "url": "https://www.instagram.com/reel/Dhh648JsHso/", "views": 140}, {"comments": 0, "likes": 0, "platform": "threads", "postedDate": "2026-12-29", "saves": null, "shares": null, "title": "보충 글", "url": "https://www.threads.com/@5eul_unse/post/DhhhfUEjrqI", "views": 4}, {"comments": 0, "likes": 0, "platform": "threads", "postedDate": "2026-12-29", "saves": null, "shares": null, "title": "저녁 글", "url": "https://www.threads.com/@5eul_unse/post/DhiCGnVj0Lq", "views": 9}, {"comments": 0, "likes": 1, "platform": "instagram", "postedDate": "2026-12-30", "saves": null, "shares": 0, "title": "호랑이띠·말띠 릴스", "url": "https://www.instagram.com/reel/DhkgrYvPFEW/", "views": 77}, {"comments": null, "likes": 0, "platform": "threads", "postedDate": "2026-12-30", "saves": null, "shares": 0, "title": "2027년 달마다 흐름", "url": "https://www.threads.com/@5eul_unse/post/DhjveE0D7r_", "views": null}, {"comments": null, "likes": 0, "platform": "threads", "postedDate": "2026-12-30", "saves": null, "shares": 0, "title": "사람 인연이 먼저 움직이기 쉬운 일간 TOP 3", "url": "https://www.threads.com/@5eul_unse/post/DhjOwkyD2-u", "views": null}, {"comments": null, "likes": 0, "platform": "threads", "postedDate": "2026-12-30", "saves": null, "shares": 0, "title": "오늘 밤 딱 5명만 사주 봐줄게", "url": "https://www.threads.com/@5eul_unse/post/DhkmR3UkznG", "views": null}], "schemaVersion": 1, "timezone": "Asia/Seoul", "updatedAt": "2026-12-30T22:52:00+09:00"};
 const STORAGE_KEY = 'sajuDashTab';
 const TABS = ['daangn', 'insta', 'threads'];
 const URLS = { daangn: './daangn-daily-stats.json', sns: './sns-daily-stats.json' };
@@ -286,12 +307,49 @@ function renderDaangn() {
     (s.note ? '<span class="meta-note">' + esc(s.note) + '</span>' : '');
   document.getElementById('daangnSource').textContent = '데이터 출처: ' + state.source.daangn;
 
+  const t = (d.today && typeof d.today === 'object') ? d.today : null;
+  const todayBox = document.getElementById('daangnToday');
+  if (todayBox) {
+    if (t && t.date) {
+      const mmdd = String(t.date).slice(5).replace('-', '/');
+      const m = String(t.asOf || '').match(/T(\d{2}:\d{2})/);
+      const asOfTxt = m ? m[1] + ' KST' : fmtUpdated(t.asOf);
+      const item = (label, value, hint, valueCls) =>
+        '<div class="today-item"><div class="ti-label">' + label + '</div><div class="ti-value' + (valueCls ? ' ' + valueCls : '') + '">' + value + '</div>' +
+        (hint ? '<div class="ti-hint">' + hint + '</div>' : '') + '</div>';
+      todayBox.innerHTML =
+        '<div class="today-head"><div class="today-title"><span aria-hidden="true">📊</span> 오늘(' + esc(mmdd) + ') 실시간 현황</div>' +
+          '<div class="today-badge">' + esc(t.status || '집계 중') + ' · 기준 ' + esc(asOfTxt) + '</div></div>' +
+        '<div class="today-main">' +
+          '<div class="tm-block"><div class="tm-label">오늘 순수익</div><div class="tm-value ' + cls(t.profit) + '">' + signWon(t.profit) + '</div>' +
+            '<div class="tm-hint">매출 ' + won(t.revenue) + ' − 광고비 ' + won(t.adSpend) + '</div></div>' +
+          '<div class="tm-block"><div class="tm-label">오늘 매출</div><div class="tm-value">' + won(t.revenue) + '</div>' +
+            '<div class="tm-hint">오늘 주문 ' + fmt(t.orders) + '건</div></div>' +
+        '</div>' +
+        '<div class="today-grid">' +
+          item('오늘 광고비', won(t.adSpend), '그룹 헤더 ' + won(t.headerSpend) + ' · 표 ' + won(t.tableSpend)) +
+          item('광고캐시 잔액', won(t.adCash), '충전은 방장 담당') +
+          item('남은 하루예산', won(t.remainingBudget), '하루예산 ' + won(t.dailyBudget)) +
+          item('노출', numUnit(t.impressions, '회'), '') +
+          item('클릭', numUnit(t.clicks, '회'), 'CTR ' + pct(t.ctr)) +
+          item('반응', numUnit(t.reactions, '건'), '광고 반응') +
+          item('오늘 주문', numUnit(t.orders, '건'), '새 문의 기준') +
+          item('광고중 소재', numUnit(t.activeAds, '개'), '켜짐') +
+        '</div>' +
+        (t.memo ? '<div class="today-memo">' + esc(t.memo) + '</div>' : '');
+      todayBox.hidden = false;
+    } else {
+      todayBox.hidden = true;
+      todayBox.innerHTML = '';
+    }
+  }
+  const adCashNow = (t && t.adCash !== null && t.adCash !== undefined) ? t.adCash : s.adCashBalance;
   document.getElementById('daangnKpis').innerHTML = kpiHtml([
     ['누적 매출', won(s.totalRevenue), (s.days ?? '–') + '일 기준'],
     ['광고비', won(s.totalSpend), '하루예산 ' + won(s.dailyBudget)],
     ['순수익', '<span class="' + cls(s.totalProfit) + '">' + signWon(s.totalProfit) + '</span>', '매출 − 광고비 · ' + (s.days ?? '–') + '일'],
     ['주문수', fmt(s.totalOrders) + '건', (s.days ?? '–') + '일 누적'],
-    ['광고캐시 잔액', won(s.adCashBalance), '충전은 방장 담당'],
+    ['광고캐시 잔액', won(adCashNow), (t && t.adCash !== undefined && t.adCash !== null) ? '오늘 실시간 잔액' : '충전은 방장 담당'],
     ['후기 / 단골 · 평점', fmt(s.reviews) + '개 · ' + fmt(s.regulars) + '명', '평점 ' + fmt(s.rating)],
   ]);
 
