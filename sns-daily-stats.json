@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "account": "@5eul_unse",
   "timezone": "Asia/Seoul",
-  "updatedAt": "2027-01-01T22:50:00+09:00",
+  "updatedAt": "2027-01-02T01:57:00+09:00",
   "note": "null은 미측정 수치입니다. 추정값으로 채우지 않았습니다.",
   "daily": [
     {
@@ -95,13 +95,13 @@
       },
       "threads": {
         "followers": 15,
-        "views": null,
+        "views": 42,
         "likes": null,
         "comments": null,
         "profileVisits": null,
-        "linkClicks": null,
+        "linkClicks": 1,
         "saves": null,
-        "shares": null,
+        "shares": 0,
         "postCount": 2
       }
     }
