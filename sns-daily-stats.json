@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "account": "@5eul_unse",
   "timezone": "Asia/Seoul",
-  "updatedAt": "2026-12-31T22:52:00+09:00",
+  "updatedAt": "2027-01-01T22:50:00+09:00",
   "note": "null은 미측정 수치입니다. 추정값으로 채우지 않았습니다.",
   "daily": [
     {
@@ -79,6 +79,31 @@
         "shares": 0,
         "postCount": 1
       }
+    },
+    {
+      "date": "2027-01-01",
+      "instagram": {
+        "followers": 5,
+        "views": 271,
+        "likes": 1,
+        "comments": 0,
+        "profileVisits": 5,
+        "linkClicks": 0,
+        "saves": 0,
+        "shares": 1,
+        "postCount": 2
+      },
+      "threads": {
+        "followers": 15,
+        "views": null,
+        "likes": null,
+        "comments": null,
+        "profileVisits": null,
+        "linkClicks": null,
+        "saves": null,
+        "shares": null,
+        "postCount": 2
+      }
     }
   ],
   "posts": [
@@ -91,14 +116,14 @@
       "shares": 0,
       "title": "2027년 양띠 신년운세 릴스",
       "url": "https://www.instagram.com/reel/Dhc3Ln_MJhN/",
-      "views": 76
+      "views": 81
     },
     {
       "platform": "instagram",
       "postedDate": "2026-12-28",
       "title": "2027년 돈 새기 쉬운 띠 TOP 3 릴스",
       "url": "https://www.instagram.com/reel/Dhe0oSYsOdv/",
-      "views": 116,
+      "views": 121,
       "likes": 1,
       "comments": 0,
       "saves": 0,
@@ -113,7 +138,7 @@
       "shares": 0,
       "title": "토끼띠·돼지띠 릴스",
       "url": "https://www.instagram.com/reel/DhfgA8OOjId/",
-      "views": 144
+      "views": 150
     },
     {
       "comments": 0,
@@ -124,7 +149,7 @@
       "shares": 0,
       "title": "소띠·개띠 릴스",
       "url": "https://www.instagram.com/reel/Dhh648JsHso/",
-      "views": 144
+      "views": 146
     },
     {
       "comments": 0,
@@ -153,11 +178,11 @@
       "postedDate": "2026-12-30",
       "title": "호랑이띠·말띠 릴스",
       "url": "https://www.instagram.com/reel/DhkgrYvPFEW/",
-      "views": 134,
+      "views": 182,
       "likes": 1,
       "comments": 1,
       "saves": 0,
-      "shares": 0
+      "shares": 1
     },
     {
       "platform": "threads",
@@ -197,6 +222,61 @@
       "postedDate": "2026-12-31",
       "title": "2026년 마지막 날, 마음에 제일 걸리는 건",
       "url": "https://www.threads.com/@5eul_unse/post/Dhl576pE2AY",
+      "views": null,
+      "likes": 1,
+      "comments": null,
+      "saves": null,
+      "shares": 0
+    },
+    {
+      "platform": "instagram",
+      "postedDate": "2027-01-01",
+      "title": "2027년 1월 귀인 신호가 먼저 오는 출생연도 TOP 5 릴스",
+      "url": "https://www.instagram.com/reel/DhorsewPbt8/",
+      "views": 331,
+      "likes": 2,
+      "comments": 0,
+      "saves": null,
+      "shares": 0
+    },
+    {
+      "platform": "instagram",
+      "postedDate": "2027-01-01",
+      "title": "2027년 1월 인연이 먼저 움직이기 쉬운 출생연도 TOP 5 릴스",
+      "url": "https://www.instagram.com/reel/DhpraF3MoYT/",
+      "views": 116,
+      "likes": 1,
+      "comments": 0,
+      "saves": null,
+      "shares": 0
+    },
+    {
+      "platform": "threads",
+      "postedDate": "2027-01-01",
+      "title": "오늘 밤 딱 5명만 인연운 봐줄게",
+      "url": "https://www.threads.com/@5eul_unse/post/DhnjJL-jFir",
+      "views": null,
+      "likes": 1,
+      "comments": null,
+      "saves": null,
+      "shares": 0
+    },
+    {
+      "platform": "threads",
+      "postedDate": "2027-01-01",
+      "title": "2027년 첫날, 어떤 해로 만들고 싶어",
+      "url": "https://www.threads.com/@5eul_unse/post/DhohZWMDu8C",
+      "views": null,
+      "likes": 1,
+      "comments": null,
+      "saves": null,
+      "shares": 0
+    },
+    {
+      "platform": "threads",
+      "postedDate": "2027-01-01",
+      "title": "오늘 밤 딱 5명만 일·직장 흐름 봐줄게",
+      "url": "https://www.threads.com/@5eul_unse/post/DhpwT20jBf_",
       "views": null,
       "likes": 0,
       "comments": null,
