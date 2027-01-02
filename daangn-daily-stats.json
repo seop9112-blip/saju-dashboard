@@ -3,40 +3,40 @@
   "channel": "daangn",
   "account": "오늘의 운세",
   "timezone": "Asia/Seoul",
-  "updatedAt": "2027-01-02T22:38:00+09:00",
+  "updatedAt": "2027-01-02T23:05:00+09:00",
   "summary": {
-    "days": 16,
-    "totalRevenue": 107000,
-    "totalSpend": 159644,
-    "totalProfit": -52644,
-    "totalOrders": 20,
-    "adCashBalance": 25652,
+    "days": 17,
+    "totalRevenue": 118800,
+    "totalSpend": 179300,
+    "totalProfit": -60500,
+    "totalOrders": 22,
+    "adCashBalance": 25400,
     "dailyBudget": 20000,
     "regulars": 25,
     "reviews": 7,
     "rating": 4.9,
-    "note": "1/2 22:38 수집 기준(누적 합계는 1/1 최종 정산 반영 12/17~01/01 16일). 오늘 실시간 현황은 today. null은 미측정 수치입니다."
+    "note": "2027-01-02 23:05 일일 결산 기준(12/17~01/02 17일 누적). null은 미측정 수치입니다."
   },
   "today": {
     "date": "2027-01-02",
-    "asOf": "2027-01-02T22:38:00+09:00",
-    "status": "집계 중",
+    "asOf": "2027-01-02T23:05:00+09:00",
+    "status": "확정",
     "revenue": 11800,
-    "adSpend": 19282,
-    "profit": -7482,
+    "adSpend": 19656,
+    "profit": -7856,
     "orders": 2,
-    "impressions": 5342,
-    "clicks": 131,
+    "impressions": 5480,
+    "clicks": 134,
     "ctr": 2.45,
     "reactions": 3,
-    "reach": 4594,
-    "headerSpend": 19404,
-    "tableSpend": 19282,
-    "adCash": 25652,
+    "reach": 4713,
+    "headerSpend": 19656,
+    "tableSpend": 19656,
+    "adCash": 25400,
     "dailyBudget": 20000,
-    "remainingBudget": 596,
+    "remainingBudget": 344,
     "activeAds": 5,
-    "memo": "22:38 기준(1/2 22:36 점검) · 새 문의·새 답장 없음 · 오늘 주문 2·매출 11,800원(각 5,900원) · 오늘 반응 3(채팅 2·관심 1) · 그룹 헤더 19,404원·표 지출 19,282원(차이 122원) · 하루예산 20,000원, 남은 예산 596원 · 광고캐시 25,652원(하루예산의 약 1.3일분) · 최근 7일 24,290노출·481클릭·17반응·80,701원 · 1/1 최종 3,541노출·86클릭·2반응·11,497원"
+    "memo": "23:03~23:06 결산 · 신규 문의 2건(실고객)·테스트 0 · 종합 사주 각 5,900원(주문 2건·매출 11,800원) · 반응 3건(채팅 2·관심 1) · 표·그룹 헤더 지출 19,656원 일치 · 하루예산 20,000원 중 19,656원 사용(98.3%)·남은 예산 344원(사실상 소진) · 광고캐시 25,400원(하루예산 약 1.3일분) · 최근 7일 24,428노출·484클릭·17반응·81,075원 · 1/1 최종 3,541노출·86클릭·2반응·11,497원"
   },
   "daily": [
     {"date": "2026-12-17", "revenue": 4900, "adSpend": 10077, "profit": -5177, "impressions": 1213, "clicks": 44, "reactions": 4, "orders": 1, "memo": "첫 영업일 · 1건 (4,900원)"},
@@ -54,13 +54,14 @@
     {"date": "2026-12-29", "revenue": 15700, "adSpend": 10071, "profit": 5629, "impressions": 3869, "clicks": 52, "reactions": 3, "orders": 3, "memo": "3건 (5,900원 + 9,800원)"},
     {"date": "2026-12-30", "revenue": 11800, "adSpend": 9679, "profit": 2121, "impressions": 2343, "clicks": 54, "reactions": 2, "orders": 2, "memo": "2건 (각 5,900원)"},
     {"date": "2026-12-31", "revenue": 5900, "adSpend": 9986, "profit": -4086, "impressions": 3184, "clicks": 59, "reactions": 3, "orders": 1, "memo": "1건 (5,900원)"},
-    {"date": "2027-01-01", "revenue": 11800, "adSpend": 11497, "profit": 303, "impressions": 3541, "clicks": 86, "reactions": 2, "orders": 2, "memo": "2건 (각 5,900원 · 모자 2명) · 최종 11,497원(헤더·표 동일)"}
+    {"date": "2027-01-01", "revenue": 11800, "adSpend": 11497, "profit": 303, "impressions": 3541, "clicks": 86, "reactions": 2, "orders": 2, "memo": "2건 (각 5,900원 · 모자 2명) · 최종 11,497원(헤더·표 동일)"},
+    {"date": "2027-01-02", "revenue": 11800, "adSpend": 19656, "profit": -7856, "impressions": 5480, "clicks": 134, "reactions": 3, "orders": 2, "memo": "2건 (각 5,900원) · 최종 19,656원(표·헤더 동일)"}
   ],
   "activeAds": [
-    {"name": "신규 심플 신년운세", "status": "on", "isNew": true, "impressions": 57, "clicks": 1, "ctr": 1.76, "spend": 134, "reactions": 0},
-    {"name": "신규 흰색 심플 종합 사주", "status": "on", "isNew": true, "impressions": 83, "clicks": 4, "ctr": 4.82, "spend": 473, "reactions": 0},
-    {"name": "신규 일러스트 종합 사주", "status": "on", "isNew": true, "impressions": 173, "clicks": 3, "ctr": 1.74, "spend": 452, "reactions": 0},
-    {"name": "신규 일러스트 신년운세", "status": "on", "isNew": true, "impressions": 50, "clicks": 2, "ctr": 4.0, "spend": 321, "reactions": 0},
-    {"name": "기존 흰색 심플 종합 사주 5,900원", "status": "on", "isNew": false, "impressions": 2861, "clicks": 68, "ctr": 2.38, "spend": 9247, "reactions": 2}
+    {"name": "신규 심플 신년운세", "status": "on", "isNew": true, "impressions": 23, "clicks": 2, "ctr": 8.7, "spend": 296, "reactions": 0},
+    {"name": "신규 흰색 심플 종합 사주", "status": "on", "isNew": true, "impressions": 251, "clicks": 4, "ctr": 1.6, "spend": 564, "reactions": 0},
+    {"name": "신규 일러스트 종합 사주", "status": "on", "isNew": true, "impressions": 216, "clicks": 4, "ctr": 1.86, "spend": 621, "reactions": 0},
+    {"name": "신규 일러스트 신년운세", "status": "on", "isNew": true, "impressions": 48, "clicks": 1, "ctr": 2.09, "spend": 124, "reactions": 0},
+    {"name": "기존 흰색 심플 종합 사주 5,900원", "status": "on", "isNew": false, "impressions": 4942, "clicks": 123, "ctr": 2.49, "spend": 18051, "reactions": 3}
   ]
 }
